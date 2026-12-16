@@ -37,6 +37,14 @@ project-memory/
 
 Start with `CONTEXT.md` to see the current task and next check. Follow its **Latest** link to the evidence in `journal/`. The agent writes each record before updating the link, so a newer record can reveal an interrupted save.
 
+## Switch tasks or machines
+
+> Save my progress on PARSER-17 before switching to SORT-6. Include what another machine needs to verify the result.
+
+The agent can save `project-memory/tasks/PARSER-17.md` with its own next step and most recent evidence. If SORT-6 adds a record, the shared **Latest** link advances. PARSER-17 keeps its own place. Ask to resume PARSER-17 and the agent checks that page against the current project. Beads or your existing tracker still owns task status.
+
+For another machine, the handoff lists required files and tools, uncommitted changes, missing inputs and the first check to repeat. You choose what to share. Try the [two-file and multi-task examples](examples/README.md) or read [TASKS.md](plugin/skills/portable-project-memory/TASKS.md).
+
 ## How project knowledge grows
 
 When a finding will help with future tasks, the agent can add a page beside `CONTEXT.md`. Each entry includes its scope, source and date. For the empty-row bug, the notes might look like this.

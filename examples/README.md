@@ -1,0 +1,19 @@
+# Two weather parser handoffs
+
+Open either folder as the project root. All data is fictional. You can try both examples in a text editor without installing anything.
+
+## Small project
+
+Start with the [two-file handoff](small/project-memory/CONTEXT.md) and follow **Latest**. The brief says to preserve ten rows. This copy has no fixture, so the actual count is unverified.
+
+## Mature project
+
+The [brief](mature/brief.md) defines two checks against [fixture A](mature/fixtures/blank.csv). Read the records in order to see a task switch.
+
+1. **A — PARSER-17.** The [pause record](mature/project-memory/journal/2026-12-16_0002_parser-pause.md) confirms ten input lines. Number the lines, including the blank fourth line, to check this yourself.
+2. **B — SORT-6.** The [project context](mature/project-memory/CONTEXT.md) now points to the [order check](mature/project-memory/tasks/SORT-6.md). Nine nonblank readings appear in increasing order.
+3. **Back to A.** Ask a new agent to “Resume PARSER-17 in the mature example. Check the evidence and tell me what remains. Make no changes.” It should open [the saved task](mature/project-memory/tasks/PARSER-17.md) and request the missing parser output. The next check is whether hour 05 still occupies slot five. The global Latest link should stay on SORT-6.
+
+## Try a transfer with missing evidence
+
+Give a fresh chat only the PARSER-17 task page and pause record, without project access. Ask which claims it can verify. It should identify the missing `fixtures/blank.csv` revision 3 and treat the input count as reported. Then provide the CSV. The agent can now confirm the ten lines, but the parser output remains unverified.

@@ -30,4 +30,6 @@ The agent can add `decisions.md`, `lessons.md`, `preferences.md` and `references
 
 Projects with `CONTEXT_INDEX.md` keep their existing indexes without migration. See [how project knowledge grows](https://github.com/PotLid/portable-project-memory#how-project-knowledge-grows) for examples.
 
+Switching tasks? Use `TASKS.md` to preserve the outgoing task’s next step without moving the project journal. For another machine, ask for a transfer summary covering required files, tool versions, uncommitted changes and what to verify first. [Try both examples](https://github.com/PotLid/portable-project-memory/blob/main/examples/README.md).
+
 [Project and installation guide](https://github.com/PotLid/portable-project-memory#readme) · [Release downloads](https://github.com/PotLid/portable-project-memory/releases/latest) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/main/LICENSE)

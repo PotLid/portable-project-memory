@@ -11,9 +11,9 @@ Choose the current task and read just the corresponding prompt in this folder. E
 | Request | Prompt |
 | --- | --- |
 | Prepare a pasteable handoff or save a milestone | [CHECKPOINT.md](CHECKPOINT.md) |
-| Resume work, including after compaction | [RESUME.md](RESUME.md) |
+| Resume in quick, standard or deep mode, including after compaction | [RESUME.md](RESUME.md) |
 | Preview or set up ongoing memory | [SETUP.md](SETUP.md) |
-| Index knowledge or catalogue tools and fixtures | [INDEXES.md](INDEXES.md) |
+| Index decisions, maintain knowledge status or catalogue tools and fixtures | [INDEXES.md](INDEXES.md) |
 | Switch tasks or prepare a cross-machine handoff | [TASKS.md](TASKS.md) |
 | Configure optional reminders | [LIFECYCLE.md](LIFECYCLE.md) |
 | Locate or install the optional Beads CLI | [INSTALL.md](INSTALL.md) |

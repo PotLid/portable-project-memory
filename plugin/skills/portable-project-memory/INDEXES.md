@@ -50,6 +50,31 @@ For each entry give a stable name, scope, source, last check and limits. Label u
 
 These examples illustrate the format. Use the actual project’s evidence.
 
+## Keep reusable knowledge current
+
+Leave existing prose intact. Add metadata when a decision, lesson, explicit preference, reference, tool or fixture needs a review history. Put each managed entry under its own `##` heading. Use a stable project-wide ID starting with a lowercase letter or digit and containing only lowercase letters, digits, periods, underscores and hyphens.
+
+```markdown
+## Keep blank slots
+<!-- knowledge:preserve-slots -->
+- Status — active
+- Scope — Weather parser, hourly CSV revision 3
+- Source — [Input check](journal/2026-12-16_0002_parser-pause.md)
+- Verified — 2026-12-16
+
+Keep blank lines so later readings retain their original hour.
+```
+
+Use the exact field names and dash shown. Dates record the last actual check. Do not refresh dates just because you read an entry. Explain the choice or lesson in the body.
+
+| Status | How to use it |
+| --- | --- |
+| `active` | Check that the scope and source still apply before relying on it. |
+| `superseded` | Keep the old entry and add `- Replaced by — preserve-slots` using the newer entry’s ID. Follow the chain before applying advice. |
+| `deprecated` | Preserve for history only. Explain why it stopped applying. No replacement is required or allowed. |
+
+Write the replacement before marking an older entry superseded. Check unique IDs and resolvable, acyclic replacements across flat topic pages and the active catalogue’s tools and fixtures. Follow links relative to their own file. Keep changes in the designated writer and record the evidence for a correction in the journal. Never edit a published journal record.
+
 ## Connect and verify
 
 Write changed pages, then indexes, then the context. When saving a milestone, create the [journal record](CHECKPOINT.md) first. Preserve unrelated material and compare files with their starting versions. Stop on conflict or redirected paths. Reuse matching entries on retry.

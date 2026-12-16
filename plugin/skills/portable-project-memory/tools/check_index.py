@@ -221,6 +221,55 @@ def check_task(page, fields, owners, latest):
         print(f"WARN {task} — verify task identity on the untagged journal record")
 
 
+def knowledge_entries(text):
+    """Opt in one topic section at a time. Older prose needs no migration."""
+    if "<!-- knowledge:" not in text:
+        return
+    for i, block in enumerate(re.split(r"(?m)^##[ \t]+\S.*$", unfenced(text))):
+        markers = re.findall(r"(?m)^<!-- knowledge:(.*)$", block)
+        if not markers:
+            continue
+        match = re.fullmatch(r"([a-z0-9][a-z0-9._-]*) -->[ \t]*", markers[0])
+        if not i or len(markers) != 1 or not match:
+            raise ValueError("use one valid knowledge ID under a level-two heading")
+        key = match[1]
+        fields = {}
+        for name, value in re.findall(
+            r"(?m)^- (Status|Scope|Source|Verified|Replaced by) —[ \t]*(.*)$", block
+        ):
+            if name in fields or not value.strip():
+                raise ValueError(f"{key}: repeated or empty {name}")
+            fields[name] = value.strip()
+        for name in ("Status", "Scope", "Source", "Verified"):
+            if name not in fields:
+                raise ValueError(f"{key}: missing {name}")
+        if not date_ok(fields["Verified"]):
+            raise ValueError(f"{key}: invalid Verified date")
+        status = fields["Status"]
+        if status not in {"active", "superseded", "deprecated"}:
+            raise ValueError(f"{key}: unknown knowledge status {status}")
+        replacement = fields.get("Replaced by")
+        if (status == "superseded") != bool(replacement):
+            raise ValueError(f"{key}: use Replaced by exactly when superseded")
+        yield key, replacement
+
+
+def check_replacements(entries):
+    """Resolve replacement chains across managed pages in linear time."""
+    done = set()
+    for first in entries:
+        path = set()
+        key = first
+        while key and key not in done:
+            if key not in entries:
+                raise ValueError(f"{entries[first][0]}: {first} leads to missing replacement {key}")
+            if key in path:
+                raise ValueError(f"{entries[key][0]}: circular knowledge replacement at {key}")
+            path.add(key)
+            key = entries[key][1]
+        done.update(path)
+
+
 def resource_indexes(root, mem, resource_links):
     """Keep v4 topic pages in place. Either index can exist independently."""
     names = set(os.listdir(mem))
@@ -270,6 +319,7 @@ def main():
     v4 = home.name == "CONTEXT.md"
     pages = {home}
     tasks, handoffs, owners, latest_task = set(), {}, {}, {}
+    knowledge_pages, entries = set(), {}
     context = home.read_text(encoding="utf-8-sig")
     fields = sections(visible(context), (*FIELDS, "Latest" if v4 else "Index"))
     if v4:
@@ -277,12 +327,14 @@ def main():
         journal = mem / "journal"
         resource_links = list(destinations(fields.get("Resources", "")))
         flat, resources = resource_indexes(root, mem, resource_links)
+        knowledge_pages.update(flat)
         pages.update(flat)
         tasks = task_pages(root, mem)
         pages.update(tasks)
         for index, targets in resources.items():
             pages.add(index)
             pages.update(targets)
+            knowledge_pages.update(targets)
     else:
         mem, shortcut = layout / "memory", layout / "JOURNAL.md"
         journal = mem / "journal" / "records"
@@ -319,6 +371,11 @@ def main():
                 raise ValueError("possible unfilled template")
             if re.search(r"\b(?:TBD|FIXME|YYYY-MM-DD)\b", body):
                 print(f"WARN {rel(page)} — possible placeholder in prose. Review in context.")
+            if page in knowledge_pages:
+                for entry_id, replacement in knowledge_entries(text):
+                    if entry_id in entries:
+                        raise ValueError(f"duplicate knowledge ID {entry_id}, also in {entries[entry_id][0]}")
+                    entries[entry_id] = (rel(page), replacement)
             if page == home or page in tasks:
                 content = fields if page == home else sections(body, (*FIELDS, "Task", "Latest"))
                 if not date_ok(content["Verified"]):
@@ -368,6 +425,10 @@ def main():
     elif newest[:10] > fields["Verified"]:
         print(f"WARN {rel(home)} — a journal record is newer than the Verified date")
     if v4:
+        try:
+            check_replacements(entries)
+        except ValueError as exc:
+            errors.append(str(exc))
         for index, targets in resources.items():
             path = index.relative_to(mem).as_posix()
             if resource_links.count(path) != 1:

@@ -1,12 +1,12 @@
 # Optional session integration
 
-Use the agent’s existing project instructions or skill loader when available. For a host that understands [Agent Skills](https://agentskills.io/specification), copy this whole folder as `portable-project-memory` to a supported skills directory. Avoid nesting it inside another folder of the same name. On other hosts use the three prompts directly. If you already have an equivalent integration, keep one owner for each event.
+Use the agent’s existing project instructions or skill loader when available. For a host that understands [Agent Skills](https://agentskills.io/specification), copy this whole folder as `portable-project-memory` to a supported skills directory. Avoid nesting it inside another folder of the same name. On other hosts use the relevant Markdown prompt directly. If you already have an equivalent integration, keep one owner for each event.
 
 ## Lifecycle for any agent
 
 | Moment | Action | Without hooks |
 | --- | --- | --- |
-| Start, resume or after compaction | Use [RESUME.md](RESUME.md). Verify the live task and read only relevant evidence. | Provide the resume prompt and the approved handoff. |
+| Start, resume or after compaction | Use [RESUME.md](RESUME.md). Default to standard recovery. Quick gives an unverified orientation. Deep follows corrections. | Provide the resume prompt and the approved handoff. |
 | Delegate | Give each worker the task, scope, allowed reads and expected evidence. Workers send results to the lead. | Keep a single designated writer. |
 | Verified milestone, before a long pause or handoff | Use [CHECKPOINT.md](CHECKPOINT.md) where authorized. Verify the result. | Ask the lead to checkpoint before ending the session. |
 | Switch tasks | Save the outgoing task’s changed next step when authorized. Use [TASKS.md](TASKS.md) to locate the incoming assignment. | Provide both task IDs and a scoped summary. |

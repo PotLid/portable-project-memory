@@ -60,6 +60,8 @@ For requested or existing [indexes](INDEXES.md), write changed pages first. Keep
 
 Preserve unrelated files and report name conflicts. Skip empty pages and indexes. Each index links back once to `../CONTEXT.md`. Under `## Resources` in the context, link each active index once. Keep Latest separate. Recheck coverage and backlinks on retry.
 
+For knowledge that changes over time, follow the optional [entry format](INDEXES.md#keep-reusable-knowledge-current). Preserve the original ID, scope and source. Only change verification dates after checking the underlying claim. Write a replacement first, then mark the old entry superseded and name its replacement. Retire advice with no successor as deprecated. Leave unmarked notes alone unless requested.
+
 ### Existing v2 layout
 
 For `CONTEXT_INDEX.md` or `project-memory/CONTEXT_INDEX.md` marked `<!-- portable-project-memory:v2 -->`, follow its adjacent `memory/README.md`. Keep the original `memory/journal/records/YYYY-MM-DD_slug.md` names and event format. Check indexed and unindexed records on retry. Write the immutable record, update relevant topics and indexes newest first, then the context last. Preserve existing paths and markers.

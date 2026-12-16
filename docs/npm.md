@@ -2,6 +2,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/PotLid/portable-project-memory?label=release&color=13796b)](https://github.com/PotLid/portable-project-memory/releases/latest)
 
+[![npm version](https://img.shields.io/npm/v/portable-project-memory?color=15776a)](https://www.npmjs.com/package/portable-project-memory)
+
 Give another coding agent enough evidence to continue a task. Store a short Markdown context and a journal in your project or transfer a summary between chats.
 
 ```sh

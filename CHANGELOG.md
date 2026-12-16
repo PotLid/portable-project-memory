@@ -1,4 +1,8 @@
-## Index project knowledge, tools and fixtures
+# Changelog
+
+## 4.1.0 (2026-12-16)
+
+### Index project knowledge, tools and fixtures
 
 The two-file setup stays the same. Ask for either feature when you have something to add.
 
@@ -8,7 +12,7 @@ The two-file setup stays the same. Ask for either feature when you have somethin
 
 [See the examples](https://github.com/PotLid/portable-project-memory/blob/v4.1.0/plugin/skills/portable-project-memory/INDEXES.md). Existing v4 projects and older indexed layouts need no migration.
 
-## Install
+### Install
 
 Choose **portable-project-memory-plugin.zip** for plugin hosts, **portable-project-memory-skill.zip** for standalone skills or individual prompts, or `npm install --save-dev portable-project-memory@4.1.0`. Verify ZIP downloads against **SHA256SUMS**.
 

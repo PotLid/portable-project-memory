@@ -1,0 +1,49 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing GitHub release on main, without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'PotLid/portable-project-memory'
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Match GitHub release to this commit and npm tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -B scripts/package.py --tag "v$VERSION"
+          test "$(git rev-parse "v$VERSION^{}")" = "$GITHUB_SHA"
+          gh release download "v$VERSION" --dir dist --clobber
+          npm pack ./dist/npm --ignore-scripts --pack-destination dist
+          python3 -I -B scripts/check_release.py --tag "v$VERSION"
+      - name: Publish with signed provenance
+        run: npm publish "./dist/portable-project-memory-$VERSION.tgz" --access public --provenance --ignore-scripts
+      - name: Verify the public npm package matches GitHub
+        run: python3 -I -B scripts/check_release.py --tag "v$VERSION" --published

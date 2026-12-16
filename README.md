@@ -3,6 +3,7 @@
 # Portable Project Memory
 
 [![Latest release](https://img.shields.io/github/v/release/PotLid/portable-project-memory?label=release&color=13796b)](https://github.com/PotLid/portable-project-memory/releases/latest)
+[![npm version](https://img.shields.io/npm/v/portable-project-memory?color=15776a)](https://www.npmjs.com/package/portable-project-memory)
 [![Build and tests](https://github.com/PotLid/portable-project-memory/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PotLid/portable-project-memory/actions/workflows/verify.yml)
 [![License](https://img.shields.io/github/license/PotLid/portable-project-memory?color=394876)](LICENSE)
 
@@ -83,4 +84,4 @@ Pick one route. [Installation and verification](docs/INSTALL.md) includes Window
 
 [Beads](plugin/skills/portable-project-memory/BEADS.md) is optional. Its [installers](plugin/skills/portable-project-memory/INSTALL.md) support offline archives and direct downloads without administrator access. [Lifecycle reminders](plugin/skills/portable-project-memory/LIFECYCLE.md) are opt-in.
 
-[Testing and release versioning](docs/RELEASING.md) · [MIT license](LICENSE)
+[Changelog](CHANGELOG.md) · [Testing and release versioning](docs/RELEASING.md) · [MIT license](LICENSE)

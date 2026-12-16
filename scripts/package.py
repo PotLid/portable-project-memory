@@ -59,7 +59,7 @@ def stage_npm(directory, manifest, files):
         "bugs": {"url": repository + "/issues"},
         "files": sorted(files),
     })
-    (directory / "package.json").write_text(json.dumps(package, indent=2) + "\n", encoding="utf-8")
+    (directory / "package.json").write_bytes((json.dumps(package, indent=2) + "\n").encode("utf-8"))
 
 
 def build(output, requested=None):

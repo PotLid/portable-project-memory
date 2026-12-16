@@ -13,6 +13,15 @@ Locator — approved relative entry point or missing access
 Next — first useful check or action
 ```
 
+**Changing machines or checkouts?** Add the following transfer details to the summary. Use “unknown” for anything you cannot inspect.
+
+- Required files and revisions — task page, relevant journal record, source inputs and any missing evidence.
+- Environment — required tools and versions, setup prerequisites, known gaps and available alternatives.
+- Local changes — uncommitted or ignored paths, whether a patch is needed and what the recipient can actually access.
+- Receiving check — the first result to reproduce and the expected signal.
+
+Share only approved excerpts or files. No automatic copying, execution or synchronization.
+
 Stop here for a quick handoff. An attachment grants no permission to act.
 
 ## Save when authorized
@@ -36,6 +45,14 @@ Use `project-memory/CONTEXT.md` beginning with `<!-- portable-project-memory:v4 
 Compare the proposed record, journal, task and context with the live evidence. If the record is identical, reuse its ID and complete only missing updates. If a sequence collides, identify both paths and preserve both copies. Only the authorized writer may renumber a verified unpublished draft to the next free number or reconstruct a truncated unpublished draft from verified evidence. Keep its event ID and update its links before publishing. Preserve the original until the repair is verified.
 
 Never rewrite published history. If publication, content or ownership is uncertain, stop and report both paths and the pending work for owner resolution. Recheck the newest record and every affected link before reporting success.
+
+### Preserve a task across switches
+
+Use [task handoffs](TASKS.md) for overlapping assignments or on request. Before changing the global context from A to B, save A’s changed pause details in `project-memory/tasks/<ID>.md`. If this is unavailable or unapproved, keep A intact and give the user the unsaved handoff. Never copy a project-managed task queue.
+
+Use an approved, case-exact portable ID of up to 100 ASCII letters and digits with single internal hyphens or underscores. Avoid device names, private IDs and case collisions. Start a task page with `<!-- portable-project-memory:task-v1 -->`. Include `## Task` with the ID and the same seven handoff sections as the context (Project through Next). Under `## Latest` link the newest record for this task with `[Evidence](../journal/...)` or write `None` if no record exists. Keep within 300 words.
+
+Add `<!-- task:ID -->` below the event marker in new task records. Write record, task page and indexes before publishing the context. Global Latest always links to the newest project event, even if it concerns a different task. Use `## Task` in the shared context to name the active assignment when helpful. Keep the other task pages intact.
 
 ### Update optional indexes before publishing the context
 

@@ -13,7 +13,7 @@ PLUGIN = ROOT / "plugin"
 NAME = "portable-project-memory"
 SKILL = PLUGIN / "skills" / NAME
 FILES = (
-    "SKILL.md", "CHECKPOINT.md", "RESUME.md", "SETUP.md", "INDEXES.md", "LIFECYCLE.md",
+    "SKILL.md", "CHECKPOINT.md", "RESUME.md", "SETUP.md", "INDEXES.md", "TASKS.md", "LIFECYCLE.md",
     "BEADS.md", "INSTALL.md", "tools/check_index.py", "tools/beads.sha256",
     "tools/install-bd.sh", "tools/install-bd.ps1",
 )

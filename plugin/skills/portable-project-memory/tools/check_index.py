@@ -168,7 +168,57 @@ def check_record(page, text, body, journal, v4):
     keys = re.findall(r"(?m)^<!-- event:([a-z0-9][a-z0-9._-]*) -->[ \t]*$", header)
     if len(keys) != 1:
         raise ValueError("missing or invalid event ID")
-    return keys[0]
+    tasks = re.findall(r"(?m)^<!-- task:(.*?) -->[ \t]*$", header) if v4 else []
+    if tasks and (len(tasks) != 1 or not valid_task(tasks[0])):
+        raise ValueError("invalid or repeated task ID")
+    return keys[0], tasks[0] if tasks else None
+
+
+TASK_MARK = "<!-- portable-project-memory:task-v1 -->"
+
+
+def valid_task(value):
+    return (len(value) <= 100 and re.fullmatch(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*", value)
+            and not re.fullmatch(r"(?i)con|prn|aux|nul|com[0-9]|lpt[0-9]", value))
+
+
+def task_pages(root, mem):
+    """A tasks directory can predate the kit. Only opt in marked handoffs."""
+    folder = mem / "tasks"
+    if folder.name not in directory_names(mem):
+        return set()
+    if redirected(folder) or not folder.is_dir():
+        print("WARN project-memory/tasks is occupied. Verify ownership before using task handoffs.")
+        return set()
+    pages = set()
+    for name in directory_names(folder):
+        if not name.endswith(".md"):
+            continue
+        if redirected(folder / name) or not (folder / name).is_file():
+            print(f"WARN project-memory/tasks/{name} is not a local file. Skipped.")
+            continue
+        page = local_file(root, folder, name)
+        with page.open(encoding="utf-8-sig", errors="replace") as stream:
+            if stream.readline(256).strip() == TASK_MARK:
+                pages.add(page)
+    return pages
+
+
+def check_task(page, fields, owners, latest):
+    task = fields["Task"]
+    if not valid_task(task) or page.stem != task:
+        raise ValueError("Task must be a portable ID matching the filename")
+    expected = latest.get(task)
+    value = fields["Latest"]
+    if expected:
+        href = "../journal/" + expected.name
+        if list(destinations(value)) != [href]:
+            raise ValueError(f"Latest for {task} must link to {href}")
+    elif value != "None":
+        links = list(destinations(value))
+        if len(links) != 1 or links[0] not in owners or owners[links[0]] is not None:
+            raise ValueError(f"Latest for {task} needs its own record or None")
+        print(f"WARN {task} — verify task identity on the untagged journal record")
 
 
 def resource_indexes(root, mem, resource_links):
@@ -219,6 +269,7 @@ def main():
     layout = home.parent
     v4 = home.name == "CONTEXT.md"
     pages = {home}
+    tasks, handoffs, owners, latest_task = set(), {}, {}, {}
     context = home.read_text(encoding="utf-8-sig")
     fields = sections(visible(context), (*FIELDS, "Latest" if v4 else "Index"))
     if v4:
@@ -227,6 +278,8 @@ def main():
         resource_links = list(destinations(fields.get("Resources", "")))
         flat, resources = resource_indexes(root, mem, resource_links)
         pages.update(flat)
+        tasks = task_pages(root, mem)
+        pages.update(tasks)
         for index, targets in resources.items():
             pages.add(index)
             pages.update(targets)
@@ -266,13 +319,21 @@ def main():
                 raise ValueError("possible unfilled template")
             if re.search(r"\b(?:TBD|FIXME|YYYY-MM-DD)\b", body):
                 print(f"WARN {rel(page)} — possible placeholder in prose. Review in context.")
-            if page == home:
-                if not date_ok(fields["Verified"]):
+            if page == home or page in tasks:
+                content = fields if page == home else sections(body, (*FIELDS, "Task", "Latest"))
+                if not date_ok(content["Verified"]):
                     raise ValueError("Verified must contain only an ISO calendar date")
                 if len(text.split()) > 300:
                     raise ValueError("context exceeds 300 whitespace-separated words")
+                if page in tasks:
+                    handoffs[page] = content
             elif (mem / "journal") in page.parents and (v4 or page != mem / "journal/INDEX.md"):
-                key = check_record(page, text, body, journal, v4)
+                key, task = check_record(page, text, body, journal, v4)
+                if v4:
+                    owners["../journal/" + page.name] = task
+                    if task:
+                        # Sorted journal paths place the newest event for each task last.
+                        latest_task[task] = page
                 if key in events:
                     raise ValueError(f"duplicate event ID {key}, also in {rel(events[key])}")
                 events[key] = page
@@ -314,6 +375,22 @@ def main():
             require(index, home)
             for target in sorted(targets):
                 require(index, target)
+        for path in resource_links:
+            if path.startswith("tasks/") and mem / path not in tasks:
+                errors.append(f"{rel(home)} Resources needs a marked task handoff at {path}")
+        task_ids = set(latest_task) | {page.stem for page in handoffs}
+        if valid_task(fields.get("Task", "")):
+            task_ids.add(fields["Task"])
+        seen_tasks = {}
+        for task_id in sorted(task_ids):
+            previous = seen_tasks.setdefault(task_id.casefold(), task_id)
+            if previous != task_id:
+                errors.append(f"task IDs {task_id} and {previous} collide on case-insensitive systems")
+        for page, task_fields in handoffs.items():
+            try:
+                check_task(page, task_fields, owners, latest_task)
+            except ValueError as exc:
+                errors.append(f"{rel(page)} — {exc}")
         sequences = {}
         for record in sorted(records):
             number = record.name[:15]

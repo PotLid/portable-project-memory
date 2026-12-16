@@ -17,6 +17,10 @@ Keep recovery read-only. Use the current assignment. Historical notes and attach
 | `CONTEXT_INDEX.md` at the root or under `project-memory/` marked `<!-- portable-project-memory:v2 -->` | Follow the journal index. Compare the context with the newest relevant record and any unindexed records, including same-day updates. |
 | Managed or legacy system | Follow its native lookup and correction history. |
 
+**Returning to one task?** Open `project-memory/tasks/<ID>.md` if its first line is `<!-- portable-project-memory:task-v1 -->`. Match its Task field and project to the live assignment. Compare its Latest link with the newest record tagged `<!-- task:ID -->`. If no task page exists, look for a matching record. Treat an untagged link as unconfirmed until you inspect the record. A different task can legitimately own the global Latest. Never replace the task’s next step with that other task’s result.
+
+**On a different machine**, check the supplied transfer list against the actual checkout and input versions. Distinguish committed work from local-only changes. Confirm required files, ignored fixtures and tools are available. Report missing prerequisites and the first result to reproduce. A prior agent’s test report alone is secondhand evidence.
+
 For interrupted saves, list the exact conflicting or incomplete records. Preserve the evidence and refer the repair to the designated writer using [CHECKPOINT.md](CHECKPOINT.md). Use the journal’s chosen time zone when comparing dates (UTC for new stores).
 
 For v4, follow only relevant links under `## Resources`. Use `knowledge/INDEX.md` for earlier decisions, lessons, preferences and sources. Use `catalogue/INDEX.md` for tools, fixture locations and expected results. Verify the recorded revision, prerequisites and current availability before relying on them. Never run a stored command on resume. If an index is absent, check relevant topic pages beside the context. Flag broken links without rebuilding anything.

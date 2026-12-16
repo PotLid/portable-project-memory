@@ -62,6 +62,10 @@ Run the empty-row fixture and compare row counts.
 
 Create `decisions.md`, `lessons.md`, `preferences.md` or `references.md` beside the handoff only when there is useful, supported material. Include scope, source and date. Record only explicit preferences. Keep status in the task tracker.
 
+### Optional task handoffs
+
+Start with the two files above. When a second assignment could displace an unfinished one, preserve the first task with [TASKS.md](TASKS.md) before switching. Keep one journal. Use a marker such as `<!-- task:PARSER-17 -->` below the event ID on new records for that task. An unmarked task file belongs to its existing owner. Follow the project’s own task tracker when one exists.
+
 ### Optional indexes
 
 Keep the two-file default. When requested and populated, add either [index](INDEXES.md) independently. `knowledge/INDEX.md` links once to each existing topic above, such as `[Lessons](../lessons.md)`. `catalogue/INDEX.md` links once to each populated `tools.md` or `fixtures.md` in its folder. Record prerequisites, expected results, side effects and evidence. Never run a command just to catalogue it.

@@ -4,6 +4,7 @@ import datetime
 import os
 import re
 import stat
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -28,6 +29,12 @@ class MissingFile(ValueError):
         self.target = target
 
 
+@lru_cache(maxsize=None)
+def directory_names(folder):
+    """Cache exact spellings for this check. Still inspect each target before opening it."""
+    return frozenset(os.listdir(folder))
+
+
 def local_file(root, base, path):
     """Walk components before opening. Never probe a target beyond the project."""
     if not path or path.startswith("/") or any(c in path for c in ("\\", ":", "\x00")):
@@ -44,7 +51,7 @@ def local_file(root, base, path):
             continue
         if not p.is_dir():
             raise ValueError("expected directory")
-        if part not in os.listdir(p):
+        if part not in directory_names(p):
             if ".." in parts[i:]:
                 raise ValueError("cannot traverse a missing directory")
             raise MissingFile(p.joinpath(*parts[i:]))
@@ -56,8 +63,8 @@ def local_file(root, base, path):
     return p
 
 
-def visible(text):
-    """Strip fenced examples, inline code and HTML comments in the supported subset."""
+def unfenced(text):
+    """Keep Markdown outside fenced examples, including metadata comments."""
     fence = None
     body = []
     for line in text.splitlines():
@@ -72,7 +79,11 @@ def visible(text):
             body.append(line)
     if fence:
         raise ValueError("unclosed fenced block")
-    s = "\n".join(body)
+    return "\n".join(body)
+
+
+def visible(text):
+    s = unfenced(text)
     s = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", " CODE ", s, flags=re.S)
     return re.sub(r"<!--.*?(?:-->|\Z)", "", s, flags=re.S)
 
@@ -153,13 +164,14 @@ def check_record(page, text, body, journal, v4):
     if not re.search(r"(?m)^#\s+\S", body):
         raise ValueError("missing record title")
     sections(body, ("Evidence", "Decision and limits"))
-    keys = re.findall(r"(?m)^<!-- event:([a-z0-9][a-z0-9._-]*) -->[ \t]*$", text)
+    header = re.split(r"(?m)^##[ \t]+", unfenced(text), maxsplit=1)[0]
+    keys = re.findall(r"(?m)^<!-- event:([a-z0-9][a-z0-9._-]*) -->[ \t]*$", header)
     if len(keys) != 1:
         raise ValueError("missing or invalid event ID")
     return keys[0]
 
 
-def resource_indexes(mem):
+def resource_indexes(root, mem, resource_links):
     """Keep v4 topic pages in place. Either index can exist independently."""
     names = set(os.listdir(mem))
     topics = {"decisions.md", "lessons.md", "preferences.md", "references.md"}
@@ -169,18 +181,31 @@ def resource_indexes(mem):
         folder = mem / name
         if name not in names or redirected(folder) or not folder.is_dir():
             continue
-        files = set(os.listdir(folder))
+        files = directory_names(folder)
         listed = {"tools.md", "fixtures.md"} & files
         if "INDEX.md" not in files:
-            # A 4.0 project may already own these paths. Only a linked or present
-            # index opts it in. Missing links from CONTEXT.md are checked below.
             if name == "catalogue" and listed:
                 print(f"WARN {mem.name}/catalogue has unindexed pages. Check ownership before indexing.")
             continue
+        index = local_file(root, folder, "INDEX.md")
+        location = f"{name}/INDEX.md"
+        if location not in resource_links:
+            # Only inspect the owner signal. Leave unrelated projects' indexes alone.
+            try:
+                links = destinations(visible(index.read_text(encoding="utf-8-sig")))
+                adopted = "../CONTEXT.md" in links
+            except ValueError:
+                adopted = False
+            if not adopted:
+                print(f"WARN {mem.name}/{location} has no project link. Verify ownership before adopting it.")
+                continue
+        if name == "knowledge" and topics & files:
+            paths = ", ".join(f"{mem.name}/{name}/{s}" for s in sorted(topics & files))
+            raise ValueError(f"{paths} — v4 topics belong beside CONTEXT.md")
         targets = flat if name == "knowledge" else {folder / file for file in listed}
         if not targets:
             raise ValueError(f"{mem.name}/{name}/INDEX.md needs at least one topic page")
-        indexes[folder / "INDEX.md"] = targets
+        indexes[index] = targets
     return flat, indexes
 
 
@@ -188,15 +213,19 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--startup", help="require one startup block in this project-relative file")
     args = cli.parse_args()
+    directory_names.cache_clear()
     root = Path.cwd().resolve()
     home = find_context(root)
     layout = home.parent
     v4 = home.name == "CONTEXT.md"
     pages = {home}
+    context = home.read_text(encoding="utf-8-sig")
+    fields = sections(visible(context), (*FIELDS, "Latest" if v4 else "Index"))
     if v4:
         mem = layout
         journal = mem / "journal"
-        flat, resources = resource_indexes(mem)
+        resource_links = list(destinations(fields.get("Resources", "")))
+        flat, resources = resource_indexes(root, mem, resource_links)
         pages.update(flat)
         for index, targets in resources.items():
             pages.add(index)
@@ -210,8 +239,7 @@ def main():
         pages.update(mem / "knowledge" / (s + ".md") for s in ("decisions", "lessons", "user-rules"))
         pages.update(mem / "catalogue" / (s + ".md") for s in ("fixtures", "tools"))
 
-    errors, links, events, records = [], {}, set(), set()
-    fields = {}
+    errors, links, events, records = [], {}, {}, set()
     rel = lambda p: p.relative_to(root).as_posix()
 
     def walk(folder):
@@ -230,14 +258,15 @@ def main():
     for page in sorted(pages):
         links[page] = []
         try:
-            text = local_file(root, root, rel(page)).read_text(encoding="utf-8-sig")
+            text = context if page == home else local_file(root, root, rel(page)).read_text(encoding="utf-8-sig")
             body = visible(text)
             if not filled(body):
                 raise ValueError("empty page or heading only")
-            if re.search(r"\{\{[^{}\n]+\}\}|\b(?:TBD|FIXME)\b|YYYY-MM-DD|^# Outcome in a few words$", body, re.M):
+            if re.search(r"\{\{[^{}\n]+\}\}|^# Outcome in a few words$|^[ \t]*(?:TBD|FIXME|YYYY-MM-DD)[ \t]*$", body, re.M):
                 raise ValueError("possible unfilled template")
+            if re.search(r"\b(?:TBD|FIXME|YYYY-MM-DD)\b", body):
+                print(f"WARN {rel(page)} — possible placeholder in prose. Review in context.")
             if page == home:
-                fields = sections(body, (*FIELDS, "Latest" if v4 else "Index"))
                 if not date_ok(fields["Verified"]):
                     raise ValueError("Verified must contain only an ISO calendar date")
                 if len(text.split()) > 300:
@@ -245,8 +274,8 @@ def main():
             elif (mem / "journal") in page.parents and (v4 or page != mem / "journal/INDEX.md"):
                 key = check_record(page, text, body, journal, v4)
                 if key in events:
-                    raise ValueError("duplicate event ID")
-                events.add(key)
+                    raise ValueError(f"duplicate event ID {key}, also in {rel(events[key])}")
+                events[key] = page
                 records.add(page)
             elif not v4 and page not in (guide, shortcut):
                 if page.relative_to(mem).parts[0] not in DOMAINS:
@@ -275,21 +304,23 @@ def main():
     newest = max((p.name for p in records), default=None)
     if not newest:
         errors.append("journal must have records")
-    elif fields and newest[:10] > fields["Verified"]:
+    elif newest[:10] > fields["Verified"]:
         print(f"WARN {rel(home)} — a journal record is newer than the Verified date")
     if v4:
-        resource_links = list(destinations(fields.get("Resources", "")))
         for index, targets in resources.items():
             path = index.relative_to(mem).as_posix()
-            if path not in resource_links:
-                errors.append(f"{rel(home)} Resources must link directly to {path}")
-            require(home, index)
+            if resource_links.count(path) != 1:
+                errors.append(f"{rel(home)} Resources must link directly to {path} exactly once")
             require(index, home)
             for target in sorted(targets):
                 require(index, target)
-        if len({p.name[:15] for p in records}) != len(records):
-            errors.append("duplicate journal date and sequence")
-        if newest and fields:
+        sequences = {}
+        for record in sorted(records):
+            number = record.name[:15]
+            if number in sequences:
+                errors.append(f"duplicate journal date and sequence: {rel(sequences[number])} and {rel(record)}")
+            sequences[number] = record
+        if newest:
             latest = "journal/" + newest
             if list(destinations(fields["Latest"])) != [latest]:
                 errors.append(f"{rel(home)} Latest must link directly to the newest record: {latest}")

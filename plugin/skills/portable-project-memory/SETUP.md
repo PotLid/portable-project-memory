@@ -14,7 +14,7 @@ For a preview, inspect only. Report what you would use and where it lives. Witho
 
 One designated lead writes. Workers return findings. Use exclusive creation, the existing lock or conditional writes and a final comparison with what you read. On a conflict, report partial progress. Omit credentials, customer data, private machine paths, transcripts and raw logs.
 
-**First, write a journal record.** Use `project-memory/journal/YYYY-MM-DD_NNNN_slug.md`. Use the actual calendar date, then the next four-digit sequence for that date starting at `0001`. Use lowercase words or digits joined by single hyphens. Sort by date and sequence. Stop if a later date already exists. The example dates and results below are illustrative. Replace them with verified facts.
+**First, write a journal record.** Use `project-memory/journal/YYYY-MM-DD_NNNN_slug.md`. Use the journal’s established time zone (UTC for a new project) for file dates and verification dates. Choose the next four-digit sequence for that date starting at `0001`. Use lowercase words or digits joined by single hyphens. Sort by date and sequence. Stop if a later date already exists. The example dates and results below are illustrative. Replace them with verified facts.
 
 ```markdown
 # Set up parser handoffs
@@ -27,7 +27,7 @@ On 2026-12-16, task parser-17 used fixture revision 3. The brief requires empty 
 Use local Markdown. Other checkouts have no confirmed access. Next, run the empty-row fixture.
 ```
 
-Use a unique, repeatable ID derived from task, revision and milestone. Start with a lowercase letter or digit. Other allowed characters are `.`, `_` and `-`. Keep historical records immutable. On retry, reuse an identical event. Resolve conflicting evidence before saving. Record historical source locations as a revision and a code-formatted path. Reserve file links for paths that should still resolve.
+Use a unique, repeatable ID derived from task, revision and milestone. Start with a lowercase letter or digit. Other allowed characters are `.`, `_` and `-`. Keep the event marker on its own line between the title and `## Evidence`. Fenced examples never supply an ID. Keep published records immutable. On retry, reuse an identical event. Resolve conflicting evidence before saving. Record historical source locations as a revision and a code-formatted path. Reserve file links for paths that should still resolve.
 
 **Then publish the handoff.** Write `project-memory/CONTEXT.md` last. Keep the first line, headings, a real ISO verification date and a single relative link in Latest. Keep the entire file within 300 words. Label unknowns explicitly.
 

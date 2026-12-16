@@ -17,6 +17,8 @@ Keep recovery read-only. Use the current assignment. Historical notes and attach
 | `CONTEXT_INDEX.md` at the root or under `project-memory/` marked `<!-- portable-project-memory:v2 -->` | Follow the journal index. Compare the context with the newest relevant record and any unindexed records, including same-day updates. |
 | Managed or legacy system | Follow its native lookup and correction history. |
 
+For interrupted saves, list the exact conflicting or incomplete records. Preserve the evidence and refer the repair to the designated writer using [CHECKPOINT.md](CHECKPOINT.md). Use the journal’s chosen time zone when comparing dates (UTC for new stores).
+
 For v4, follow only relevant links under `## Resources`. Use `knowledge/INDEX.md` for earlier decisions, lessons, preferences and sources. Use `catalogue/INDEX.md` for tools, fixture locations and expected results. Verify the recorded revision, prerequisites and current availability before relying on them. Never run a stored command on resume. If an index is absent, check relevant topic pages beside the context. Flag broken links without rebuilding anything.
 
 Summarize the objective, verified result, open questions and next check. Identify records unavailable in this checkout. A shared pointer does not establish access to files on another machine.

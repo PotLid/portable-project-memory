@@ -26,10 +26,16 @@ For a portable project, identify a unique marked context and read the latest evi
 Use `project-memory/CONTEXT.md` beginning with `<!-- portable-project-memory:v4 -->`.
 
 1. At a pause, update changed handoff fields only. Keep Latest pointing to the newest saved event. At a verified milestone, write the record first.
-2. Use `project-memory/journal/YYYY-MM-DD_NNNN_slug.md` with the real date, next four-digit sequence for that day from `0001` and lowercase alphanumeric words joined by hyphens. Check for later dates, conflicting numbers and duplicate IDs first. Use a stable ID for the task, revision and milestone. Start with a lowercase letter or digit. Use only lowercase letters, digits, dots, underscores and hyphens.
-3. Create the file exclusively. Begin with a meaningful `# Title` and one separate `<!-- event:stable-id -->` line. Under `## Evidence` give the task, date, revision, observed result and sources. Use revision plus a code-formatted path for historical evidence. Under `## Decision and limits` record rationale, uncertainty and next check. Link corrections from new records. Never rewrite history.
+2. Use `project-memory/journal/YYYY-MM-DD_NNNN_slug.md` with the date in the project’s journal time zone (UTC for new stores), next four-digit sequence for that day from `0001` and lowercase alphanumeric words joined by hyphens. Check for later dates, conflicting numbers and duplicate IDs first. Use a stable ID for the task, revision and milestone. Start with a lowercase letter or digit. Use only lowercase letters, digits, dots, underscores and hyphens.
+3. Create the file exclusively. Begin with a meaningful `# Title` and one separate `<!-- event:stable-id -->` line before the first section. Under `## Evidence` give the task, date, revision, observed result and sources. Use revision plus a code-formatted path for historical evidence. Under `## Decision and limits` record rationale, uncertainty and next check. Link corrections from new records. Never rewrite history.
 4. Reuse an identical event on retry. If interrupted, reconcile the pending record against live evidence before completing a missing update. Never move Latest backwards. Stop on conflicting evidence or concurrent changes. Record reusable knowledge only where useful.
 5. Publish the context last. Preserve headings, update Verified with the actual verification date and keep `## Latest` to one link such as `[Parser check](journal/2026-12-16_0002_parser-check.md)`. Skip unchanged content, including dates.
+
+### Recover interrupted saves
+
+Compare the proposed record, journal, task and context with the live evidence. If the record is identical, reuse its ID and complete only missing updates. If a sequence collides, identify both paths and preserve both copies. Only the authorized writer may renumber a verified unpublished draft to the next free number or reconstruct a truncated unpublished draft from verified evidence. Keep its event ID and update its links before publishing. Preserve the original until the repair is verified.
+
+Never rewrite published history. If publication, content or ownership is uncertain, stop and report both paths and the pending work for owner resolution. Recheck the newest record and every affected link before reporting success.
 
 ### Update optional indexes before publishing the context
 

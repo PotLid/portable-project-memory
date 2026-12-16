@@ -310,6 +310,66 @@ class CompactTests(ProjectTest):
         self.change(index, links, links + "[Again](../lessons.md)\n", links + "[Missing](../missing.md)\n")
         self.change(index, self.backlink, "", self.backlink * 2)
 
+    def test_index_filename_alone_does_not_claim_an_existing_directory(self):
+        for name, topic in (("knowledge", "lessons.md"), ("catalogue", "catalogue/tools.md")):
+            with self.subTest(folder=name):
+                self.write("CONTEXT.md", self.context + f"[Setup]({self.record})\n")
+                index = f"{name}/INDEX.md"
+                self.write(index, "Unrelated inventory with [its own link](outside.md).\n")
+                self.assertIn("WARN", self.check(True))
+                self.write(topic, "Check the row count.\n")
+                page = "tools.md" if name == "catalogue" else "../lessons.md"
+                link = f"[Notes]({page})\n"
+                self.write(index, self.backlink + link)
+                self.check(False)  # Backlink opts in, missing Resources link.
+                self.resources(name)
+                self.write(index, link)
+                self.check(False)  # Resources opts in, missing backlink.
+                self.write(index, self.backlink + link)
+                self.check(True)
+                (self.layout / index).unlink()
+                (self.layout / topic).unlink()
+
+    def test_resource_links_are_unique_within_resources(self):
+        self.write("catalogue/tools.md", "Count the rows.\n")
+        self.write("catalogue/INDEX.md", self.backlink + "[Tools](tools.md)\n")
+        link = "[Tools](catalogue/INDEX.md)"
+        context = self.context.replace("## Next", f"## Next\nConsult {link}.")
+        self.write("CONTEXT.md", context + f"[Setup]({self.record})\n\n## Resources\n{link}\n")
+        self.check(True)
+        self.change("CONTEXT.md", f"## Resources\n{link}", "", f"## Resources\n{link}\n{link}")
+
+    def test_misplaced_topic_is_reported_even_with_a_valid_flat_topic(self):
+        self.resources("knowledge")
+        self.write("lessons.md", "Check the row count.\n")
+        self.write("knowledge/INDEX.md", self.backlink + "[Lessons](../lessons.md)\n")
+        self.write("knowledge/decisions.md", "Use a stable sort.\n")
+        self.assertIn("knowledge/decisions.md", self.check(False))
+
+    def test_event_metadata_must_be_in_the_unfenced_header(self):
+        marker = "<!-- event:setup-v2 -->"
+        for fence in ("```markdown", "~~~md"):
+            with self.subTest(fence=fence):
+                example = f"{fence}\n<!-- event:example -->\n{fence[:3]}"
+                self.write(self.record, ENTRY.replace(marker, example))
+                self.check(False)
+                self.write(self.record, ENTRY.replace(marker, marker + "\n" + example))
+                self.check(True)
+        self.write(self.record, ENTRY.replace(marker, "") + marker + "\n")
+        self.check(False)
+
+    def test_placeholders_in_prose_do_not_invalidate_a_record(self):
+        for token in ("FIXME", "TBD", "YYYY-MM-DD"):
+            with self.subTest(token=token):
+                self.write(self.record, ENTRY + f"The fixture contained the literal {token}.\n")
+                self.assertIn("WARN", self.check(True))
+        self.change(self.record, "Keep this fixture as a control. It covers no timestamp errors.",
+                    "The result is {{unknown}}.")
+        self.write(self.record, ENTRY)
+        self.write("lessons.md", "The old parser expected YYYY-MM-DD.\n")
+        self.assertIn("WARN", self.check(True))
+        self.change("lessons.md", "The old parser expected YYYY-MM-DD.", "TBD", "FIXME", "YYYY-MM-DD")
+
     def test_catalogue_with_either_or_both_pages(self):
         index = "catalogue/INDEX.md"
         tools, fixtures = "[Tools](tools.md)\n", "[Fixtures](fixtures.md)\n"
@@ -391,7 +451,13 @@ class CompactTests(ProjectTest):
         self.assertIn("duplicate event ID", self.check(False))
         self.write(second, ENTRY.replace("setup-v2", "second"))
         self.check(True)
-        for prefix in ("2026-12-15_0001", "2026-12-15_0000", "2026-12-14_10", "2026-02-29_0001"):
+        collision = "journal/2026-12-15_0001_other.md"
+        self.write(collision, ENTRY.replace("setup-v2", "other"))
+        output = self.check(False)
+        self.assertIn(self.record, output)
+        self.assertIn(collision, output)
+        (self.layout / collision).unlink()
+        for prefix in ("2026-12-15_0000", "2026-12-14_10", "2026-02-29_0001"):
             invalid = f"journal/{prefix}_other.md"
             self.write(invalid, ENTRY.replace("setup-v2", "other"))
             self.check(False)

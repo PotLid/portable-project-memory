@@ -8,7 +8,7 @@ Verify the project, task, scope and writer. Follow managed workflows and existin
 
 These paths are relative to `project-memory/` with a v4 `CONTEXT.md`. Keep older `CONTEXT_INDEX.md` layouts and their `memory/README.md` rules intact. If no store exists, use [setup](SETUP.md) only when authorized. Never create a second store.
 
-Before adopting either folder, check that its files belong to this workflow. Preserve unrelated content and report naming conflicts. The checker warns about unindexed `catalogue/tools.md` or `catalogue/fixtures.md` from older projects. It validates those pages once the catalogue index exists.
+Before adopting either folder, check that its files belong to this workflow. Preserve unrelated content and report naming conflicts. The checker warns about unindexed `catalogue/tools.md` or `catalogue/fixtures.md` from older projects. An index joins this workflow when linked under Resources or when it links back to `../CONTEXT.md`. Unrelated index names alone do not claim ownership. In v4 the topic files stay next to `CONTEXT.md`. Never move unrelated files to satisfy a check.
 
 ## Knowledge index
 
@@ -54,7 +54,7 @@ These examples illustrate the format. Use the actual project’s evidence.
 
 Write changed pages, then indexes, then the context. When saving a milestone, create the [journal record](CHECKPOINT.md) first. Preserve unrelated material and compare files with their starting versions. Stop on conflict or redirected paths. Reuse matching entries on retry.
 
-Give each index exactly one `[Context](../CONTEXT.md)` backlink. Add one link per active index under a separate `## Resources` heading in `CONTEXT.md`. Omit unused links. Keep `## Latest` reserved for the newest journal entry. An index-only edit does not change which event is latest.
+Give each index exactly one `[Context](../CONTEXT.md)` backlink. Add one link per active index under a separate `## Resources` heading in `CONTEXT.md`. Omit unused links. References to an index in other sections are fine. Keep `## Latest` reserved for the newest journal entry. An index-only edit does not change which event is latest.
 
 ```markdown
 ## Resources

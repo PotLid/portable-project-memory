@@ -55,6 +55,14 @@ The agent can save `project-memory/tasks/PARSER-17.md` with its own next step an
 
 For another machine, the handoff lists required files and tools, uncommitted changes, missing inputs and the first check to repeat. You choose what to share. Try the [two-file and multi-task examples](examples/README.md) or read [TASKS.md](plugin/skills/portable-project-memory/TASKS.md).
 
+## Work with other agents
+
+Use [ROLES.md](plugin/skills/portable-project-memory/ROLES.md) for optional delegation briefs and handoffs. The **orchestrator** coordinates and verifies work. A **worker** handles a scoped task, an **advisor** answers a specific design question, and a **reviewer** checks the evidence independently.
+
+> Coordinate PARSER-17. Ask a worker to check the input and a different agent to review it. Report what remains unverified. Make no changes.
+
+The host chooses which models to use. Only the project’s designated writer updates shared memory. Solo use needs no extra files or setup. [Try the example](examples/README.md).
+
 ## How project knowledge grows
 
 When a finding will help with future tasks, the agent can add a page beside `CONTEXT.md`. Each entry includes its scope, source and date. For the empty-row bug, the notes might look like this.

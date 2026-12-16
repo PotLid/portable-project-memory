@@ -20,6 +20,18 @@ The [brief](mature/brief.md) defines two checks against [fixture A](mature/fixtu
 - **Standard.** Resume PARSER-17. Compare the input with the pause record and flag the missing output.
 - **Deep.** Ask why nine readings require ten slots. Follow [the decision history](mature/project-memory/decisions.md) from `count-readings` to `preserve-slots`. Check the blank fourth row and [the retired shortcut](mature/project-memory/lessons.md). Sorted hours alone cannot confirm the parser preserved slot four.
 
+## Try a read-only team handoff
+
+Use the [optional roles](../plugin/skills/portable-project-memory/ROLES.md) to answer “Can we close PARSER-17?” Leave all files and tracker entries unchanged.
+
+1. **Orchestrator** — Read the saved task and assign the two checks below separately.
+2. **Worker** — Count physical lines in fixture A. Report the count and the contents of lines four and five.
+3. **Reviewer** — Independently read the brief and pause record. Before seeing the worker’s report, identify which acceptance criteria still lack evidence.
+4. **Advisor** — If needed, explain whether sorted readings prove that blank slots survive parsing.
+5. **Orchestrator** — Compare both reports with the sources. Explain why closure requires the missing revision 3 parser output.
+
+Working alone? Perform both checks yourself and label the result a self-check.
+
 ## Try a transfer with missing evidence
 
 Give a fresh chat only the PARSER-17 task page and pause record, without project access. Ask which claims it can verify. It should identify the missing `fixtures/blank.csv` revision 3 and treat the input count as reported. Then provide the CSV. The agent can now confirm the ten lines, but the parser output remains unverified.

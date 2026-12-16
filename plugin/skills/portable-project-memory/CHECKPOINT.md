@@ -26,7 +26,7 @@ Stop here for a quick handoff. An attachment grants no permission to act.
 
 ## Save when authorized
 
-Confirm the project, current changes, assignment, revision and approved writer. Use the project’s existing system. Respect Beads instructions including `.beads/PRIME.md`, wrappers, version, actor, role and worktree mapping. A checkpoint never implicitly authorizes tracker edits, commits, sync, new storage or configuration changes. When the designated writer is unavailable, return a proposal. Workers send evidence to one lead.
+Confirm the project, current changes, assignment, revision and approved writer. Use the project’s existing system. Respect Beads instructions including `.beads/PRIME.md`, wrappers, version, actor, role and worktree mapping. A checkpoint never implicitly authorizes tracker edits, commits, sync, new storage or configuration changes. When the designated writer is unavailable, return a proposal. For [delegated work](ROLES.md), the lead verifies reports against the current revision and marks unresolved work as pending. Only the designated writer saves shared records.
 
 For a portable project, identify a unique marked context and read the latest evidence for the task. Compare it with current work. Stop on ambiguity or an unresolved partial checkpoint. Preserve other assignments. Follow existing locks and conditional writes. Avoid redirected paths and recheck the starting files before writing.
 

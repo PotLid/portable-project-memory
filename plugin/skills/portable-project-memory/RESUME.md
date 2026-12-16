@@ -32,4 +32,6 @@ Honor explicit depth. For quick mode, do not scan the journal, run a whole-proje
 
 For [lifecycle metadata](INDEXES.md), verify active entries against their scope and date. Follow superseded entries by ID to their replacements. Treat deprecated entries as history. Stop on cycles or missing targets. Unmarked notes still require evidence. Never carry unrelated assignments or preferences across projects.
 
+For [delegated work](ROLES.md), check the current task’s pending assignments and any returned evidence before reassigning work. A saved role cannot grant write access.
+
 Return the objective, what you independently verified, what remains unconfirmed and the first useful check.

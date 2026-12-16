@@ -27,6 +27,13 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tag("4.1.0", "v4.0.1")
 
+    def test_skill_routes_to_all_bundled_prompts(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        routes = re.findall(r"\]\(([A-Z]+\.md)\)", skill)
+        guides = [name for name in package["FILES"] if name.endswith(".md") and name != "SKILL.md"]
+        self.assertIn("ROLES.md", guides)
+        self.assertCountEqual(routes, guides)
+
     def test_catalog_and_packages(self):
         catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_bytes())
         entry, = catalog["plugins"]

@@ -7,7 +7,7 @@ Use the agent’s existing project instructions or skill loader when available. 
 | Moment | Action | Without hooks |
 | --- | --- | --- |
 | Start, resume or after compaction | Use [RESUME.md](RESUME.md). Default to standard recovery. Quick gives an unverified orientation. Deep follows corrections. | Provide the resume prompt and the approved handoff. |
-| Delegate | Give each worker the task, scope, allowed reads and expected evidence. Workers send results to the lead. | Keep a single designated writer. |
+| Delegate | Use the [role brief](ROLES.md) to scope work. Workers return evidence to the lead. | Keep a single designated writer. |
 | Verified milestone, before a long pause or handoff | Use [CHECKPOINT.md](CHECKPOINT.md) where authorized. Verify the result. | Ask the lead to checkpoint before ending the session. |
 | Switch tasks | Save the outgoing task’s changed next step when authorized. Use [TASKS.md](TASKS.md) to locate the incoming assignment. | Provide both task IDs and a scoped summary. |
 | On a different machine | Verify the same project and task and open the referenced evidence. | Provide a sanitized transfer summary for unavailable records. |

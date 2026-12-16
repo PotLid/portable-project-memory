@@ -4,7 +4,7 @@ Use task handoffs when assignments overlap, a pause must survive a switch, or so
 
 ## Select the task
 
-Verify the active project, assignment, checkout and input revision first. Use the project’s designated writer. For Beads or another tracker, follow its role and assignment rules. The tracker owns task status. A task page records evidence and next checks only. A worker returns a proposal to the lead.
+Verify the active project, assignment, checkout and input revision first. Use the project’s designated writer. For Beads or another tracker, follow its role and assignment rules. The tracker owns task status. A task page records evidence and next checks only. For [delegated tasks](ROLES.md), workers report to the lead. Preserve unfinished assignments and expected evidence in the handoff’s Open and Next fields.
 
 For a v4 project, look in `project-memory/tasks/<ID>.md`. Preserve the exact case of an approved ID such as `PARSER-17`. Use at most 100 ASCII letters and digits with single internal hyphens or underscores. Avoid Windows device names, private identifiers, case collisions and redirected paths. If no safe ID exists, use an agreed public project alias or return an unsaved summary. Never claim an unmarked file. Leave earlier `CONTEXT_INDEX.md` layouts with their own writer.
 

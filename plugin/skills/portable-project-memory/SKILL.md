@@ -1,6 +1,6 @@
 ---
 name: portable-project-memory
-description: Save project handoffs, verify prior progress and resume across sessions, agents or machines. Use for memory setup, checkpoints, switching tasks or machines, knowledge and catalogue indexes, or optional Beads integration. Skip routine unrelated tasks.
+description: Save project handoffs, verify prior progress and resume across sessions, agents or machines. Use for memory setup, checkpoints, switching tasks or machines, coordinating multi-agent handoffs, knowledge and catalogue indexes, or optional Beads integration. Skip routine unrelated tasks.
 license: MIT
 ---
 
@@ -15,6 +15,7 @@ Choose the current task and read just the corresponding prompt in this folder. E
 | Preview or set up ongoing memory | [SETUP.md](SETUP.md) |
 | Index decisions, maintain knowledge status or catalogue tools and fixtures | [INDEXES.md](INDEXES.md) |
 | Switch tasks or prepare a cross-machine handoff | [TASKS.md](TASKS.md) |
+| Coordinate an orchestrator, workers, advisor or independent reviewer | [ROLES.md](ROLES.md) |
 | Configure optional reminders | [LIFECYCLE.md](LIFECYCLE.md) |
 | Locate or install the optional Beads CLI | [INSTALL.md](INSTALL.md) |
 | Use or explicitly initialize Beads | [BEADS.md](BEADS.md) |

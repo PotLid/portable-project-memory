@@ -34,4 +34,6 @@ Choose **quick** for an unverified summary from the current context, **standard*
 
 Switching tasks? Use `TASKS.md` to preserve the outgoing task’s next step without moving the project journal. For another machine, ask for a transfer summary covering required files, tool versions, uncommitted changes and what to verify first. [Try both examples](https://github.com/PotLid/portable-project-memory/blob/main/examples/README.md).
 
+For multi-agent work, [ROLES.md](https://github.com/PotLid/portable-project-memory/blob/main/plugin/skills/portable-project-memory/ROLES.md) includes assignment and reply templates for an orchestrator, worker, advisor and independent reviewer. The host selects models. Only the designated writer saves shared memory. Solo use needs no configuration.
+
 [Project and installation guide](https://github.com/PotLid/portable-project-memory#readme) · [Release downloads](https://github.com/PotLid/portable-project-memory/releases/latest) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/main/LICENSE)

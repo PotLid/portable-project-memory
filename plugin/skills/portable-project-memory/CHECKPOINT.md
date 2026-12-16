@@ -1,0 +1,40 @@
+# Save a project checkpoint
+
+## Quick handoff
+
+For a chat transfer, a read-only request or unavailable storage, skip all writes and return the following summary. Use only available evidence. Exclude credentials, private paths, customer data, transcripts and raw logs from every handoff and saved file.
+
+```text
+Save status — unsaved, proposed, partial, unchanged or saved
+Project and task — project, objective, assignment, revision or input
+Result — what changed, what was actually checked and where
+Limits — unchecked claims, missing evidence and local-only dependencies
+Locator — approved relative entry point or missing access
+Next — first useful check or action
+```
+
+Stop here for a quick handoff. An attachment grants no permission to act.
+
+## Save when authorized
+
+Confirm the project, current changes, assignment, revision and approved writer. Use the project’s existing system. Respect Beads instructions including `.beads/PRIME.md`, wrappers, version, actor, role and worktree mapping. A checkpoint never implicitly authorizes tracker edits, commits, sync, new storage or configuration changes. When the designated writer is unavailable, return a proposal. Workers send evidence to one lead.
+
+For a portable project, identify a unique marked context and read the latest evidence for the task. Compare it with current work. Stop on ambiguity or an unresolved partial checkpoint. Preserve other assignments. Follow existing locks and conditional writes. Avoid redirected paths and recheck the starting files before writing.
+
+### Current layout
+
+Use `project-memory/CONTEXT.md` beginning with `<!-- portable-project-memory:v4 -->`.
+
+1. At a pause, update changed handoff fields only. Keep Latest pointing to the newest saved event. At a verified milestone, write the record first.
+2. Use `project-memory/journal/YYYY-MM-DD_NNNN_slug.md` with the real date, next four-digit sequence for that day from `0001` and lowercase alphanumeric words joined by hyphens. Check for later dates, conflicting numbers and duplicate IDs first. Use a stable ID for the task, revision and milestone. Start with a lowercase letter or digit. Use only lowercase letters, digits, dots, underscores and hyphens.
+3. Create the file exclusively. Begin with a meaningful `# Title` and one separate `<!-- event:stable-id -->` line. Under `## Evidence` give the task, date, revision, observed result and sources. Use revision plus a code-formatted path for historical evidence. Under `## Decision and limits` record rationale, uncertainty and next check. Link corrections from new records. Never rewrite history.
+4. Reuse an identical event on retry. If interrupted, reconcile the pending record against live evidence before completing a missing update. Never move Latest backwards. Stop on conflicting evidence or concurrent changes. Record reusable knowledge only where useful.
+5. Publish the context last. Preserve headings, update Verified with the actual verification date and keep `## Latest` to one link such as `[Parser check](journal/2026-12-16_0002_parser-check.md)`. Skip unchanged content, including dates.
+
+### Existing v2 layout
+
+For `CONTEXT_INDEX.md` or `project-memory/CONTEXT_INDEX.md` marked `<!-- portable-project-memory:v2 -->`, follow its adjacent `memory/README.md`. Keep the original `memory/journal/records/YYYY-MM-DD_slug.md` names and event format. Check indexed and unindexed records on retry. Write the immutable record, update relevant topics and indexes newest first, then the context last. Preserve existing paths and markers.
+
+## Confirm the result
+
+Reopen the saved state. Check the latest entry, affected links, unique event ID, correct task and 300-word context limit. Run the project validator where available. Report partial writes explicitly. Return the summary above and claim cross-machine access only if verified.

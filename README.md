@@ -1,20 +1,52 @@
-# Portable Project Memory · v3
+<img src="plugin/assets/logo.svg" alt="" width="84" align="right">
 
-Give another agent enough context to pick up your task and check the evidence. Unzip the kit outside the project. Attach **one prompt** from the table or paste its text. Name the project and task in your request.
+# Portable Project Memory
 
-| Goal | Prompt | Message to send |
-| --- | --- | --- |
-| Quick handoff | [CHECKPOINT.md](CHECKPOINT.md) | Give me a handoff I can paste into another chat. Make no changes. |
-| Continue here or elsewhere | [RESUME.md](RESUME.md) | Resume from this handoff. Verify it against the project and tell me what to check next. |
-| Set up ongoing memory | [SETUP.md](SETUP.md) | Set up project memory. Reuse the existing system, or create and verify the Markdown layout if none exists. |
-| Save progress | [CHECKPOINT.md](CHECKPOINT.md) | Save this milestone where permitted. Include a short transfer summary. |
+[![Latest release](https://img.shields.io/github/v/release/PotLid/portable-project-memory?label=release&color=13796b)](https://github.com/PotLid/portable-project-memory/releases/latest)
+[![Build and tests](https://github.com/PotLid/portable-project-memory/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PotLid/portable-project-memory/actions/workflows/verify.yml)
+[![License](https://img.shields.io/github/license/PotLid/portable-project-memory?color=394876)](LICENSE)
 
-For a preview, ask for a read-only inspection. A new full Markdown setup creates **13 files** including indexes and topic pages. Existing v2 projects need no migration. A quick handoff creates no files.
+Pick up a task in another chat, agent or checkout. A short Markdown handoff captures what changed, what was verified and what to check next.
 
-Markdown works offline without Git, a shell, Python, hooks or Beads. The ZIP contains the workflow. Transfer approved project records separately or paste the handoff into the next session. Verify that the receiving agent can open the evidence.
+[**Download plugin**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-plugin.zip) · [**Download standalone skill**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-skill.zip) · [Checksums](https://github.com/PotLid/portable-project-memory/releases/latest/download/SHA256SUMS)
 
-## Optional integrations
+## Try it in two chats
 
-- **Beads** — [Locate or install the CLI](INSTALL.md) without a package manager or admin rights. Then [verify the project and backend](BEADS.md). Nothing installs automatically.
-- **Agent Skills** — Use the whole `portable-project-memory` folder with [SKILL.md](SKILL.md) at its root on [compatible hosts](https://agentskills.io/specification).
-- **Reminders** — [Lifecycle setup](LIFECYCLE.md) includes manual steps and an optional Codex hook example.
+1. In the first chat, paste or attach [CHECKPOINT.md](plugin/skills/portable-project-memory/CHECKPOINT.md). Ask **“Give me a handoff for the empty-row bug. Make no changes.”**
+2. In the second chat, provide the summary, [RESUME.md](plugin/skills/portable-project-memory/RESUME.md) and any approved evidence. Ask **“Verify this handoff against the current project. What should I check next?”**
+
+For example, the first agent reports that a parser kept all 10 rows in fixture A. If the second agent can only see fixture B, it should flag that result as unverified and ask for fixture A.
+
+This works without installation. You choose what to transfer. The kit never syncs project data.
+
+## Keep ongoing notes
+
+Attach [SETUP.md](plugin/skills/portable-project-memory/SETUP.md) or use the installed skill.
+
+> Set up project memory here. Reuse this project’s existing workflow. If none exists, create the Markdown files and verify them.
+
+A new project starts with two files.
+
+```text
+project-memory/
+├── CONTEXT.md
+└── journal/
+    └── 2026-12-16_0001_setup.md
+```
+
+The agent writes each journal record first, then updates the short context. A stale link reveals an interrupted save. Topic pages appear only when needed. Existing `CONTEXT_INDEX.md` layouts keep working without migration.
+
+## Install once
+
+Pick one route. [Installation and verification](docs/INSTALL.md) includes Windows and offline steps.
+
+| Host | How to start |
+| --- | --- |
+| Codex | `codex plugin marketplace add PotLid/portable-project-memory` then `codex plugin add portable-project-memory@potlid` |
+| Antigravity | Extract the plugin ZIP into `ppm` and run `agy plugin install ./ppm` |
+| Claude Code | Extract the standalone skill into `~/.claude/skills/` |
+| Other agents | Use the [skill folder](plugin/skills/portable-project-memory) or paste one prompt |
+
+[Beads](plugin/skills/portable-project-memory/BEADS.md) is optional. Its [installers](plugin/skills/portable-project-memory/INSTALL.md) support offline archives and direct downloads without administrator access. [Lifecycle reminders](plugin/skills/portable-project-memory/LIFECYCLE.md) are opt-in.
+
+[Testing and release versioning](docs/RELEASING.md) · [MIT license](LICENSE)

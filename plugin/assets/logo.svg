@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Portable Project Memory</title>
+  <rect width="128" height="128" rx="28" fill="#131B3C"/>
+  <rect x="17" y="33" width="78" height="75" rx="14" fill="#76F5C3" transform="rotate(-10 56 71)"/>
+  <rect x="32" y="16" width="78" height="80" rx="14" stroke="#131B3C" stroke-width="6" fill="#FBFBF3"/>
+  <path d="M72 16H92V52L82 45L72 52Z" fill="#131B3C"/>
+  <path d="M52 63H90M52 78H74" stroke="#131B3C" stroke-width="8" stroke-linecap="round"/>
+</svg>

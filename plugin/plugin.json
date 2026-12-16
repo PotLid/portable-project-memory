@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "portable-project-memory",
+  "version": "4.0.0",
+  "description": "Save project decisions and evidence in Markdown so another agent can resume the right task.",
+  "author": {
+    "name": "PotLid"
+  },
+  "repository": "https://github.com/PotLid/portable-project-memory",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "handoff",
+    "markdown",
+    "beads"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Portable Project Memory",
+        "shortDescription": "Save a handoff and resume work across agents",
+        "category": "Developer Tools",
+        "logo": "./assets/logo.svg",
+        "defaultPrompt": [
+          "Prepare a pasteable handoff for this task. Make no changes.",
+          "Resume from the project handoff and verify the evidence.",
+          "Set up project memory using the existing workflow."
+        ]
+      }
+    }
+  }
+}

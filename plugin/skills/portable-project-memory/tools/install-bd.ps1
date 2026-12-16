@@ -1,7 +1,7 @@
 # User-local Beads CLI only. Run in PowerShell on Windows.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('1.4.0','1.3.4')][string]$Version,
+    [Parameter(Mandatory)][ValidatePattern('\A[0-9]+\.[0-9]+\.[0-9]+\z')][string]$Version,
     [ValidateNotNullOrEmpty()][string]$OfflineDirectory,
     [string]$BinDirectory = (Join-Path $HOME '.local\bin')
 )
@@ -27,11 +27,12 @@ $arch = switch ($cpu) {
     default { throw 'Unsupported architecture. See INSTALL.md.' }
 }
 $asset = "beads_${Version}_windows_${arch}.zip"
-$url = "https://github.com/gastownhall/beads/releases/download/v$Version/$asset"
 $entries = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'beads.sha256') |
     Where-Object { ($_ -split '\s+')[1] -ceq $asset })
-if ($entries.Count -ne 1) { throw "Missing or ambiguous SHA-256 for $asset" }
+if ($entries.Count -ne 1) { throw "Expected one SHA-256 pin for $asset. Check tools/beads.sha256." }
 $expected = ($entries[0] -split '\s+')[0]
+if ($expected -notmatch '\A[0-9a-f]{64}\z') { throw "Invalid SHA-256 for $asset" }
+$url = "https://github.com/gastownhall/beads/releases/download/v$Version/$asset"
 [void][IO.Directory]::CreateDirectory($BinDirectory)
 $tmp = Join-Path $BinDirectory ('.bd-' + [Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($tmp)

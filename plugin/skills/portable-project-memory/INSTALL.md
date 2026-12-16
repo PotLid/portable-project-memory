@@ -1,23 +1,23 @@
 # Optional Beads installation
 
-The Markdown prompts work offline with any text editor or chat. Use this guide when the user wants [Beads](https://github.com/gastownhall/beads) or the project requires it. Install only with permission. With no terminal, provide the approved operator these steps.
+Markdown works offline with any text editor or chat. When the user or project needs [Beads](https://github.com/gastownhall/beads), install it only with permission. If you have no terminal, share these steps with the environment owner.
 
 ## 1. Check first
 
-Read the project’s tool and storage rules. Check outside any repository before opening its store. If you already have a compatible CLI, go to [BEADS.md](BEADS.md).
+Read the project’s tool and storage rules. Check the CLI outside any repository before opening the store. To disable [usage metrics](https://github.com/gastownhall/beads/blob/v1.4.0/cmd/bd/metrics.go) in this session, first set `export BD_DISABLE_METRICS=1` or `$env:BD_DISABLE_METRICS = '1'`.
 
 | Environment | Locate | Verify |
 | --- | --- | --- |
 | POSIX shell | `command -v bd` | `bd --version` |
 | PowerShell | `Get-Command bd` | `bd --version` |
 
-The examples use [1.4.0](https://github.com/gastownhall/beads/releases/tag/v1.4.0) for **new projects**. For an existing [1.3.4](https://github.com/gastownhall/beads/releases/tag/v1.3.4) project, substitute `1.3.4` throughout. The 1.4.0 database upgrade is one-way. Never open a migrated database with 1.3.x. Follow the owner’s instructions for other releases or migrations.
-
-To disable [Beads usage metrics](https://github.com/gastownhall/beads/blob/v1.4.0/cmd/bd/metrics.go) in this session, set `export BD_DISABLE_METRICS=1` or `$env:BD_DISABLE_METRICS = '1'` before running `bd`.
+If the CLI is compatible, go to [BEADS.md](BEADS.md). The examples use Beads [1.4.0](https://github.com/gastownhall/beads/releases/tag/v1.4.0) for **new projects**. For an existing [1.3.4](https://github.com/gastownhall/beads/releases/tag/v1.3.4) project, substitute `1.3.4` throughout. The 1.4.0 database upgrade is one-way. Never open a migrated database with 1.3.x.
 
 ## 2. Install only the CLI
 
-From the extracted folder containing this guide, review and run the matching helper. Both verify the download, leave existing files alone and skip installation if `bd` is on PATH, even for another version or destination. For side-by-side versions, use the manual path below with a separate directory and call the exact executable or approved wrapper. Neither helper edits your profile or needs admin rights.
+From the folder containing this guide, review and run the matching helper. Use the project’s Beads version in `MAJOR.MINOR.PATCH` form. Only archives pinned in [beads.sha256](tools/beads.sha256) are supported. Follow the project owner’s instructions for other releases or migrations.
+
+Both helpers verify the archive, preserve existing files and skip installation if any `bd` is on PATH. Neither edits your profile or needs admin rights. For side-by-side versions, install manually in a separate directory and use the exact executable or approved wrapper.
 
 ### macOS and Linux · x64 or ARM64
 

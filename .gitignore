@@ -2,3 +2,4 @@
 __pycache__/
 *.py[cod]
 portable-project-memory-*.zip
+/dist/

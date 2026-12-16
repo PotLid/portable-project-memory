@@ -3,11 +3,10 @@
 set -eu
 umask 077
 fail() { printf '%s\n' "$*" >&2; exit 1; }
-case ${1-} in
-    1.4.0|1.3.4) version=$1 ;;
-    *) fail 'Usage: sh tools/install-bd.sh VERSION [offline-directory]  (1.4.0 or 1.3.4)' ;;
-esac
-[ "$#" -le 2 ] || fail 'Unexpected arguments'
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || fail 'Usage: sh tools/install-bd.sh VERSION [offline-directory]'
+version=$1
+printf '%s\n' "$version" | awk 'NR > 1 || !/^[0-9]+\.[0-9]+\.[0-9]+$/ {exit 1}' ||
+    fail 'Use a pinned Beads version in MAJOR.MINOR.PATCH form'
 dest=${PPM_BIN:-${HOME:?Set HOME or PPM_BIN}/.local/bin}
 case $dest in /*) ;; *) fail 'PPM_BIN must be an absolute path' ;; esac
 if command -v bd >/dev/null 2>&1; then
@@ -21,10 +20,11 @@ fi
 case $(uname -s) in Darwin) os=darwin ;; Linux) os=linux ;; *) fail 'Use the manual path in INSTALL.md' ;; esac
 case $(uname -m) in x86_64|amd64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) fail 'Unsupported CPU. See INSTALL.md' ;; esac
 asset=beads_${version}_${os}_${arch}.tar.gz
-url=https://github.com/gastownhall/beads/releases/download/v$version/$asset
 sums=$(dirname "$0")/beads.sha256
 expected=$(awk -v name="$asset" '$2 == name {print $1}' "$sums")
-[ "${#expected}" -eq 64 ] || fail "Missing or ambiguous SHA-256 for $asset"
+[ "${#expected}" -eq 64 ] || fail "Expected one SHA-256 pin for $asset. Check tools/beads.sha256."
+case $expected in *[!0-9a-f]*) fail "Invalid SHA-256 for $asset" ;; esac
+url=https://github.com/gastownhall/beads/releases/download/v$version/$asset
 command -v tar >/dev/null || fail 'Need tar with gzip support. See INSTALL.md'
 if command -v sha256sum >/dev/null; then hash() { sha256sum < "$1"; }
 elif command -v shasum >/dev/null; then hash() { shasum -a 256 < "$1"; }

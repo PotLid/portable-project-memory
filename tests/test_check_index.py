@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-CHECKER = Path(__file__).resolve().with_name("check_index.py")
+CHECKER = Path(__file__).resolve().parents[1] / "plugin" / "skills/portable-project-memory/tools/check_index.py"
 HOME = "CONTEXT_INDEX.md"
 RECORD = "memory/journal/records/2026-12-15_setup.md"
 TOPICS = {
@@ -51,12 +51,41 @@ Keep this fixture as a control. It covers no timestamp errors.
 """
 
 
-class CheckIndexTests(unittest.TestCase):
+class ProjectTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "sample project"
         self.layout = self.root
+
+    def write(self, name, text):
+        path = self.layout / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def check(self, valid, *args):
+        run = subprocess.run(
+            [sys.executable, "-I", "-B", str(CHECKER), *args],
+            cwd=self.root, capture_output=True, text=True, timeout=15,
+        )
+        output = run.stdout + run.stderr
+        self.assertNotIn("Traceback", output)
+        self.assertEqual(run.returncode == 0, valid, output)
+        return output
+
+    def change(self, name, old, *invalid):
+        original = (self.layout / name).read_text(encoding="utf-8")
+        self.assertIn(old, original)
+        for replacement in invalid:
+            with self.subTest(page=name, replacement=replacement[:60]):
+                self.write(name, original.replace(old, replacement, 1))
+                self.check(False)
+        self.write(name, original)
+
+
+class CheckIndexTests(ProjectTest):
+    def setUp(self):
+        super().setUp()
         self.write(HOME, CONTEXT + "".join(
             f"- [{name}](memory/{name}/INDEX.md)\n" for name in TOPICS
         ) + "- [Maintenance](memory/README.md)\n")
@@ -74,29 +103,6 @@ class CheckIndexTests(unittest.TestCase):
                       "Read CONTEXT_INDEX.md on startup and memory/README.md before saving.\n"
                       "<!-- project-memory:end -->\n")
         self.startup.write_text(self.block, encoding="utf-8")
-
-    def write(self, name, text):
-        path = self.layout / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-
-    def check(self, valid, *args):
-        run = subprocess.run(
-            [sys.executable, "-I", "-B", str(CHECKER), *args],
-            cwd=self.root, capture_output=True, text=True, timeout=15,
-        )
-        output = run.stdout + run.stderr
-        self.assertNotIn("Traceback", output)
-        self.assertEqual(run.returncode == 0, valid, output)
-
-    def change(self, name, old, *invalid):
-        original = (self.layout / name).read_text(encoding="utf-8")
-        self.assertIn(old, original)
-        for replacement in invalid:
-            with self.subTest(page=name, replacement=replacement[:60]):
-                self.write(name, original.replace(old, replacement, 1))
-                self.check(False)
-        self.write(name, original)
 
     def test_repeatable_read_only(self):
         def snapshot():
@@ -177,6 +183,8 @@ class CheckIndexTests(unittest.TestCase):
 
     def test_unindexed_topic_and_multiple_startup_files(self):
         self.write("CLAUDE.md", self.block)
+        self.check(True, "--startup", "CLAUDE.md")
+        self.write("CLAUDE.md", self.block.replace("on startup", "on explicit request"))
         self.check(False)
         (self.root / "CLAUDE.md").unlink()
         self.write("memory/orphan.md", "Quarantined note.")
@@ -214,6 +222,114 @@ class CheckIndexTests(unittest.TestCase):
         page.rename(outside)
         try:
             page.symlink_to(outside)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(str(error))
+        self.check(False)
+
+    def test_legacy_stale_warning(self):
+        self.write(HOME, (self.root / HOME).read_text().replace("2026-12-15", "2026-12-14"))
+        self.assertIn("newer than the Verified date", self.check(True))
+
+    def test_history_can_reference_moved_project_evidence(self):
+        evidence = self.root / "weather.py"
+        self.write("weather.py", "pass\n")
+        self.write(RECORD, ENTRY + "[Tested module](../../../weather.py)\n")
+        self.assertNotIn("WARN", self.check(True))
+        evidence.rename(self.root / "forecast.py")
+        output = self.check(True)
+        self.assertIn("WARN " + RECORD, output)
+        self.assertIn("weather.py", output)
+        self.change(RECORD, "../../../weather.py", "missing.md", "../../../../missing.py")
+        self.write(HOME, (self.root / HOME).read_text() + "[Current](weather.py)\n")
+        self.check(False)
+
+    def test_startup_aliases_are_specific(self):
+        other = self.root / "CLAUDE.md"
+        try:
+            other.symlink_to("AGENTS.md")
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(str(error))
+        self.assertIn("startup_blocks=1", self.check(True, "--startup", "CLAUDE.md"))
+        other.unlink()
+        self.startup.rename(other)
+        self.startup.symlink_to("CLAUDE.md")
+        self.check(True, "--startup", "AGENTS.md")
+        self.write("CLAUDE.md", "Unrelated guidance\n")
+        self.check(True)
+        self.check(False, "--startup", "AGENTS.md")
+        self.startup.unlink()
+        self.startup.symlink_to("JOURNAL.md")
+        self.check(False)
+        self.startup.unlink()
+        self.startup.symlink_to("../CLAUDE.md")
+        self.check(False)
+
+
+class CompactTests(ProjectTest):
+    record = "journal/2026-12-15_0001_setup.md"
+    context = CONTEXT.replace("memory:v2", "memory:v4").replace("## Index", "## Latest")
+
+    def setUp(self):
+        super().setUp()
+        self.layout = self.root / "project-memory"
+        self.write(self.record, ENTRY)
+        self.write("CONTEXT.md", self.context + f"[Setup]({self.record})\n")
+
+    def test_two_file_default_and_optional_topic(self):
+        self.assertIn("pages=2", self.check(True))
+        self.write("decisions.md", "Keep input files small.\n")
+        self.assertIn("pages=3", self.check(True))
+        self.change("decisions.md", "Keep input files small.", "TBD", "[Missing](gone.md)")
+        self.change("CONTEXT.md", "## Latest", "## Index")
+        self.change("CONTEXT.md", "memory:v4", "memory:v2")
+        self.change(self.record, "## Evidence", "## Examples")
+        (self.root / "AGENTS.md").write_text(
+            "<!-- project-memory:start -->\nRead project-memory/CONTEXT.md.\n"
+            "<!-- project-memory:end -->\n", encoding="utf-8",
+        )
+        self.check(True, "--startup", "AGENTS.md")
+
+    def test_mixed_layouts(self):
+        for p in (self.root, self.layout):
+            (p / HOME).write_text(CONTEXT, encoding="utf-8")
+            self.assertIn("exactly one", self.check(False))
+            (p / HOME).unlink()
+
+    def test_interrupted_checkpoint_and_latest_link(self):
+        second = "journal/2026-12-15_0002_re-check.md"
+        self.write(second, ENTRY.replace("setup-v2", "recheck"))
+        self.assertIn("newest record", self.check(False))
+        self.write("CONTEXT.md", self.context + f"[Current]({second})\n")
+        self.check(True)
+        self.change("CONTEXT.md", f"[Current]({second})", f"[A]({second}) [B]({self.record})",
+                    f"[A](./{second})", f"See {second}")
+        self.write("journal/2026-12-16_0001_next.md", ENTRY.replace("setup-v2", "next"))
+        self.assertIn("newest record", self.check(False))
+
+    def test_duplicate_or_invalid_records(self):
+        second = "journal/2026-12-15_0002_second.md"
+        self.write("CONTEXT.md", self.context + f"[Latest]({second})\n")
+        self.write(second, ENTRY)
+        self.assertIn("duplicate event ID", self.check(False))
+        self.write(second, ENTRY.replace("setup-v2", "second"))
+        self.check(True)
+        for prefix in ("2026-12-15_0001", "2026-12-15_0000", "2026-12-14_10", "2026-02-29_0001"):
+            invalid = f"journal/{prefix}_other.md"
+            self.write(invalid, ENTRY.replace("setup-v2", "other"))
+            self.check(False)
+            (self.layout / invalid).unlink()
+
+    def test_missing_record(self):
+        (self.layout / self.record).unlink()
+        self.assertIn("journal must have records", self.check(False))
+
+    def test_immutable_evidence_and_navigation(self):
+        self.write(self.record, ENTRY + "[Module](../../src/moved.py)\n")
+        self.assertIn("missing historical evidence", self.check(True))
+        self.change(self.record, "../../src/moved.py", "../decisions.md", "../../../moved.py",
+                    "../../missing/../../../moved.py")
+        try:
+            (self.root / "src").symlink_to("project-memory", target_is_directory=True)
         except (OSError, NotImplementedError) as error:
             self.skipTest(str(error))
         self.check(False)

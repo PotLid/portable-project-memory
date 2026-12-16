@@ -34,12 +34,12 @@ On supported builds the default Dolt engine is embedded at `.beads/embeddeddolt/
 
 ## Keep the records reachable
 
-Use the tracker for task state. Keep knowledge and evidence with the designated journal. Where only tasks are tracked and project files are allowed, [SETUP.md](SETUP.md) can create the Markdown layout.
+Keep task state in Beads and evidence in the designated journal. If Beads handles tasks only and project files are allowed, [SETUP.md](SETUP.md) can create `project-memory/CONTEXT.md`. Preserve an existing v2 entry at `CONTEXT_INDEX.md` or `project-memory/CONTEXT_INDEX.md`.
 
-Only an explicitly authorized writer may add a short locator. Verify key ownership and read the existing value first. A lookup error does not prove absence. Skip identical values. A named write replaces its previous value. For an approved direct write, adapt the key and relative path, including `project-memory/` when needed.
+Only an authorized writer may add a locator. Verify key ownership and read the existing value first. A lookup error does not prove absence. Skip identical values. A named write replaces its previous value. Adapt the key and relative path to the approved store.
 
 ```sh
-bd --sandbox remember "Start at CONTEXT_INDEX.md and verify the current assignment." --key portable-project-memory
+bd --sandbox remember "Start at project-memory/CONTEXT.md and verify the current assignment." --key portable-project-memory
 bd --readonly --sandbox recall portable-project-memory
 ```
 

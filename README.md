@@ -34,7 +34,29 @@ project-memory/
     └── 2026-12-16_0001_setup.md
 ```
 
-The agent writes each journal record first, then updates the short context. A stale link reveals an interrupted save. Topic pages appear only when needed. Existing `CONTEXT_INDEX.md` layouts keep working without migration.
+Start with `CONTEXT.md` to see the current task and next check. Follow its **Latest** link to the evidence in `journal/`. The agent writes each record before updating the link, so a newer record can reveal an interrupted save.
+
+## How project knowledge grows
+
+When a finding will help with future tasks, the agent can add a page beside `CONTEXT.md`. Each entry includes its scope, source and date. For the empty-row bug, the notes might look like this.
+
+| Optional page | What belongs there | Example |
+| --- | --- | --- |
+| `decisions.md` | A choice and its rationale | Preserve empty rows because downstream reports use the original row numbers. |
+| `lessons.md` | A symptom and a useful check | If row counts differ, check whether the parser skips blank lines. |
+| `preferences.md` | An explicit user instruction | “Always include before-and-after row counts in parser reviews.” |
+| `references.md` | Where to find reusable evidence | The path to fixture A and the command that checks its 10 rows. |
+
+### Existing indexed projects
+
+Projects created with the [v2/v3 layout](https://github.com/PotLid/portable-project-memory/blob/v3.0.0/SETUP.md#L23-L42) keep their indexes without migration. Open `CONTEXT_INDEX.md` and follow the relevant `INDEX.md` under `memory/`.
+
+- `journal/` lists dated records, newest first.
+- `knowledge/` separates decisions, lessons and explicit user rules.
+- `catalogue/` lists reusable fixtures and tools.
+- `references/` points to supporting sources.
+
+`memory/README.md` explains how to maintain those indexes. New projects use the two-file layout above and add only the topic pages they need.
 
 ## Install once
 

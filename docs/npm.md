@@ -20,6 +20,8 @@ The package contains the plugin and its standalone skill. It has no dependencies
 
 > Use portable-project-memory to preview this project’s existing memory workflow. Show me where a checkpoint would go. Make no changes.
 
-For ongoing memory, ask the agent to set up a journal and save a verified milestone. Keep project data with the project. The package provides prompts and optional tools, with no background synchronization.
+For ongoing memory, ask the agent to set up a journal and save a verified milestone. A new project starts with `project-memory/CONTEXT.md` and one record in `project-memory/journal/`.
+
+The agent can add `decisions.md`, `lessons.md`, `preferences.md` and `references.md` beside the context as useful knowledge accumulates. Projects with `CONTEXT_INDEX.md` keep their journal, knowledge, catalogue and reference indexes. See [how project knowledge grows](https://github.com/PotLid/portable-project-memory#how-project-knowledge-grows) for examples.
 
 [Project and installation guide](https://github.com/PotLid/portable-project-memory#readme) · [Release downloads](https://github.com/PotLid/portable-project-memory/releases/latest) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/main/LICENSE)

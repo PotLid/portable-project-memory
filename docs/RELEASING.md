@@ -30,4 +30,17 @@ python3 -I -B scripts/package.py --tag v4.0.0
 agy plugin validate dist/portable-project-memory-plugin.zip --strict
 ```
 
-Omit `--tag` for an ordinary local build. The last check needs Antigravity. The package builder copies only the listed runtime files and the MIT license. The ZIP filenames stay stable for download links. Each version has a distinct GitHub release URL.
+Omit `--tag` for an ordinary local build. The last check needs Antigravity. The ZIP filenames stay stable for download links. Each version has a distinct GitHub release URL.
+
+## Publish to npm
+
+The same build stages `dist/npm` with the plugin manifest’s version and the plugin ZIP’s file list. In an authenticated maintainer session, package the tagged source, inspect the contents, then publish the exact inspected tarball. Substitute the version you are releasing.
+
+```sh
+npm pack ./dist/npm --ignore-scripts --pack-destination ./dist
+npm publish ./dist/portable-project-memory-4.0.0.tgz --access public --ignore-scripts --dry-run
+npm publish ./dist/portable-project-memory-4.0.0.tgz --access public --ignore-scripts
+npm view portable-project-memory@4.0.0 version dist.integrity
+```
+
+Publishing to npm is a separate maintainer step. GitHub Actions needs no npm credentials.

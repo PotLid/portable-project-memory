@@ -8,7 +8,7 @@
 
 Pick up a task in another chat, agent or checkout. A short Markdown handoff captures what changed, what was verified and what to check next.
 
-[**Download plugin**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-plugin.zip) · [**Download standalone skill**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-skill.zip) · [Checksums](https://github.com/PotLid/portable-project-memory/releases/latest/download/SHA256SUMS)
+[**Download plugin**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-plugin.zip) · [**Download standalone skill**](https://github.com/PotLid/portable-project-memory/releases/latest/download/portable-project-memory-skill.zip) · [npm](https://www.npmjs.com/package/portable-project-memory) · [Checksums](https://github.com/PotLid/portable-project-memory/releases/latest/download/SHA256SUMS)
 
 ## Try it in two chats
 
@@ -45,6 +45,7 @@ Pick one route. [Installation and verification](docs/INSTALL.md) includes Window
 | Codex | `codex plugin marketplace add PotLid/portable-project-memory` then `codex plugin add portable-project-memory@potlid` |
 | Antigravity | Extract the plugin ZIP into `ppm` and run `agy plugin install ./ppm` |
 | Claude Code | Extract the standalone skill into `~/.claude/skills/` |
+| npm | `npm install --save-dev portable-project-memory` then [select your host](docs/npm.md) |
 | Other agents | Use the [skill folder](plugin/skills/portable-project-memory) or paste one prompt |
 
 [Beads](plugin/skills/portable-project-memory/BEADS.md) is optional. Its [installers](plugin/skills/portable-project-memory/INSTALL.md) support offline archives and direct downloads without administrator access. [Lifecycle reminders](plugin/skills/portable-project-memory/LIFECYCLE.md) are opt-in.

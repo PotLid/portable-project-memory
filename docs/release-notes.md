@@ -9,4 +9,6 @@
 
 Use **portable-project-memory-plugin.zip** for Agent Plugins clients. Extract it into its own directory. Use **portable-project-memory-skill.zip** for standalone Agent Skills or to attach individual prompts. Verify your download against **SHA256SUMS**.
 
+You can also install the plugin files as a development dependency with `npm install --save-dev portable-project-memory@4.0.0`. See [npm setup](https://github.com/PotLid/portable-project-memory/blob/v4.0.0/docs/npm.md) to load the skill in an agent.
+
 [Quick start and install instructions](https://github.com/PotLid/portable-project-memory/blob/v4.0.0/README.md) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/v4.0.0/LICENSE)

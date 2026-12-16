@@ -43,6 +43,14 @@ class PackageTests(unittest.TestCase):
                     zipfile.ZipFile(output / f"{NAME}-plugin.zip") as plugin:
                 self.assertEqual(json.loads(plugin.read("plugin.json")), manifest)
                 self.assertIn("assets/logo.svg", plugin.namelist())
+                npm = json.loads((output / "npm/package.json").read_bytes())
+                self.assertEqual(npm["version"], manifest["version"])
+                self.assertEqual(npm["name"], NAME)
+                self.assertNotIn("scripts", npm)
+                self.assertNotIn("dependencies", npm)
+                self.assertCountEqual(npm["files"], plugin.namelist())
+                for path in npm["files"]:
+                    self.assertEqual((output / "npm" / path).read_bytes(), plugin.read(path))
                 self.assertEqual(plugin.read("LICENSE"), skill.read(f"{NAME}/LICENSE"))
                 for file in SKILL.rglob("*"):
                     if file.is_file() and not any(s.startswith(".") or s == "__pycache__"

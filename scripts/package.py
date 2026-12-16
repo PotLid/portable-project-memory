@@ -1,8 +1,9 @@
-"""Build both distributions from one plugin directory. Python 3.9+, standard library."""
+"""Build ZIPs and stage the npm distribution from one plugin directory. Python 3.9+, standard library."""
 import argparse
 import hashlib
 import json
 import re
+import shutil
 import stat
 import zipfile
 from pathlib import Path
@@ -42,6 +43,25 @@ def archive(destination, files):
     return hashlib.sha256(destination.read_bytes()).hexdigest()
 
 
+def stage_npm(directory, manifest, files):
+    """Mirror the verified plugin with no install scripts or runtime dependencies."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, source in files.items():
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    shutil.copyfile(ROOT / "docs/npm.md", directory / "README.md")
+    package = {key: manifest[key] for key in ("name", "version", "description", "license", "author", "keywords")}
+    repository = manifest["repository"]
+    package.update({
+        "homepage": repository + "#readme",
+        "repository": {"type": "git", "url": f"git+{repository}.git"},
+        "bugs": {"url": repository + "/issues"},
+        "files": sorted(files),
+    })
+    (directory / "package.json").write_text(json.dumps(package, indent=2) + "\n", encoding="utf-8")
+
+
 def build(output, requested=None):
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     tag = release_tag(manifest["version"], requested)
@@ -58,6 +78,7 @@ def build(output, requested=None):
         target = output / f"{NAME}-{kind}.zip"
         sums.append(f"{archive(target, sources)}  {target.name}\n")
     (output / "SHA256SUMS").write_bytes("".join(sums).encode("ascii"))
+    stage_npm(output / "npm", manifest, plugin)
     return tag
 
 

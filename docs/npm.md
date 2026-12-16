@@ -1,0 +1,25 @@
+# Portable Project Memory
+
+[![Latest release](https://img.shields.io/github/v/release/PotLid/portable-project-memory?label=release&color=13796b)](https://github.com/PotLid/portable-project-memory/releases/latest)
+
+Give another coding agent enough evidence to continue a task. Store a short Markdown context and a journal in your project or transfer a summary between chats.
+
+```sh
+npm install --save-dev portable-project-memory
+```
+
+The package contains the plugin and its standalone skill. It has no dependencies or install scripts. It does not modify your agent settings, create memory files or install Beads.
+
+## Use the files
+
+- **Antigravity** — Run `agy plugin install ./node_modules/portable-project-memory` from the directory where npm installed the package.
+- **Codex or Claude Code** — Copy the entire `node_modules/portable-project-memory/skills/portable-project-memory` folder into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. The installed path should end with `portable-project-memory/SKILL.md`. Refresh that copy after npm updates.
+- **Any chat** — Attach `CHECKPOINT.md` from the same skill folder. Ask for a pasteable handoff with no writes. In another chat, attach `RESUME.md` and the handoff, then ask the agent to verify the result against the current files.
+
+## Try the skill
+
+> Use portable-project-memory to preview this project’s existing memory workflow. Show me where a checkpoint would go. Make no changes.
+
+For ongoing memory, ask the agent to set up a journal and save a verified milestone. Keep project data with the project. The package provides prompts and optional tools, with no background synchronization.
+
+[Project and installation guide](https://github.com/PotLid/portable-project-memory#readme) · [Release downloads](https://github.com/PotLid/portable-project-memory/releases/latest) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/main/LICENSE)

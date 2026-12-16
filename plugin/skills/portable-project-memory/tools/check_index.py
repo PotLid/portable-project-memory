@@ -159,6 +159,31 @@ def check_record(page, text, body, journal, v4):
     return keys[0]
 
 
+def resource_indexes(mem):
+    """Keep v4 topic pages in place. Either index can exist independently."""
+    names = set(os.listdir(mem))
+    topics = {"decisions.md", "lessons.md", "preferences.md", "references.md"}
+    flat = {mem / name for name in topics & names}
+    indexes = {}
+    for name in ("knowledge", "catalogue"):
+        folder = mem / name
+        if name not in names or redirected(folder) or not folder.is_dir():
+            continue
+        files = set(os.listdir(folder))
+        listed = {"tools.md", "fixtures.md"} & files
+        if "INDEX.md" not in files:
+            # A 4.0 project may already own these paths. Only a linked or present
+            # index opts it in. Missing links from CONTEXT.md are checked below.
+            if name == "catalogue" and listed:
+                print(f"WARN {mem.name}/catalogue has unindexed pages. Check ownership before indexing.")
+            continue
+        targets = flat if name == "knowledge" else {folder / file for file in listed}
+        if not targets:
+            raise ValueError(f"{mem.name}/{name}/INDEX.md needs at least one topic page")
+        indexes[folder / "INDEX.md"] = targets
+    return flat, indexes
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--startup", help="require one startup block in this project-relative file")
@@ -171,8 +196,11 @@ def main():
     if v4:
         mem = layout
         journal = mem / "journal"
-        optional = {"decisions.md", "lessons.md", "preferences.md", "references.md"}
-        pages.update(mem / name for name in optional.intersection(os.listdir(mem)))
+        flat, resources = resource_indexes(mem)
+        pages.update(flat)
+        for index, targets in resources.items():
+            pages.add(index)
+            pages.update(targets)
     else:
         mem, shortcut = layout / "memory", layout / "JOURNAL.md"
         journal = mem / "journal" / "records"
@@ -250,6 +278,15 @@ def main():
     elif fields and newest[:10] > fields["Verified"]:
         print(f"WARN {rel(home)} — a journal record is newer than the Verified date")
     if v4:
+        resource_links = list(destinations(fields.get("Resources", "")))
+        for index, targets in resources.items():
+            path = index.relative_to(mem).as_posix()
+            if path not in resource_links:
+                errors.append(f"{rel(home)} Resources must link directly to {path}")
+            require(home, index)
+            require(index, home)
+            for target in sorted(targets):
+                require(index, target)
         if len({p.name[:15] for p in records}) != len(records):
             errors.append("duplicate journal date and sequence")
         if newest and fields:

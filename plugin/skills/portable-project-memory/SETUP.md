@@ -62,6 +62,12 @@ Run the empty-row fixture and compare row counts.
 
 Create `decisions.md`, `lessons.md`, `preferences.md` or `references.md` beside the handoff only when there is useful, supported material. Include scope, source and date. Record only explicit preferences. Keep status in the task tracker.
 
+### Optional indexes
+
+Keep the two-file default. When requested and populated, add either [index](INDEXES.md) independently. `knowledge/INDEX.md` links once to each existing topic above, such as `[Lessons](../lessons.md)`. `catalogue/INDEX.md` links once to each populated `tools.md` or `fixtures.md` in its folder. Record prerequisites, expected results, side effects and evidence. Never run a command just to catalogue it.
+
+Each index links back once with `[Context](../CONTEXT.md)`. Add one link per active index under `## Resources` in `CONTEXT.md`, separate from Latest. Use `[Knowledge](knowledge/INDEX.md)` or `[Tools and fixtures](catalogue/INDEX.md)` as applicable. Keep topic pages in place. Preserve unrelated files and report name conflicts. Verify the links in both directions.
+
 ## Verify and hand off
 
 Read the context from scratch. Follow Latest and compare it with the newest journal filename, including same-day entries. Confirm unique event IDs and numbers, headings, dates, links, word limit and privacy. If Python 3.9+ and a trusted kit are available, run `python3 -I -B /path/to/skill/tools/check_index.py` at the project root. Manual checks suffice without Python. Check access separately from another checkout when possible.

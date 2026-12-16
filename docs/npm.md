@@ -22,6 +22,10 @@ The package contains the plugin and its standalone skill. It has no dependencies
 
 For ongoing memory, ask the agent to set up a journal and save a verified milestone. A new project starts with `project-memory/CONTEXT.md` and one record in `project-memory/journal/`.
 
-The agent can add `decisions.md`, `lessons.md`, `preferences.md` and `references.md` beside the context as useful knowledge accumulates. Projects with `CONTEXT_INDEX.md` keep their journal, knowledge, catalogue and reference indexes. See [how project knowledge grows](https://github.com/PotLid/portable-project-memory#how-project-knowledge-grows) for examples.
+The agent can add `decisions.md`, `lessons.md`, `preferences.md` and `references.md` beside the context as useful knowledge accumulates. Ask for either [optional index](https://github.com/PotLid/portable-project-memory/blob/main/plugin/skills/portable-project-memory/INDEXES.md) when needed. The knowledge index links to those pages in place. The tools and fixtures catalogue records reusable commands, inputs and expected results. Open **Resources** in `CONTEXT.md` to find them.
+
+> Index our saved lessons and catalogue the blank-row fixture. Leave the fixture in place.
+
+Projects with `CONTEXT_INDEX.md` keep their existing indexes without migration. See [how project knowledge grows](https://github.com/PotLid/portable-project-memory#how-project-knowledge-grows) for examples.
 
 [Project and installation guide](https://github.com/PotLid/portable-project-memory#readme) · [Release downloads](https://github.com/PotLid/portable-project-memory/releases/latest) · [MIT license](https://github.com/PotLid/portable-project-memory/blob/main/LICENSE)

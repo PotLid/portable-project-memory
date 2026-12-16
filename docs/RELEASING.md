@@ -26,7 +26,7 @@ The former top-level skill became a plugin containing a skill. The distribution 
 
 ```sh
 python3 -I -B -m unittest discover -s tests -v
-python3 -I -B scripts/package.py --tag v4.0.0
+python3 -I -B scripts/package.py --tag v4.1.0
 agy plugin validate dist/portable-project-memory-plugin.zip --strict
 ```
 
@@ -38,9 +38,9 @@ The same build stages `dist/npm` with the plugin manifest’s version and the pl
 
 ```sh
 npm pack ./dist/npm --ignore-scripts --pack-destination ./dist
-npm publish ./dist/portable-project-memory-4.0.0.tgz --access public --ignore-scripts --dry-run
-npm publish ./dist/portable-project-memory-4.0.0.tgz --access public --ignore-scripts
-npm view portable-project-memory@4.0.0 version dist.integrity
+npm publish ./dist/portable-project-memory-4.1.0.tgz --access public --ignore-scripts --dry-run
+npm publish ./dist/portable-project-memory-4.1.0.tgz --access public --ignore-scripts
+npm view portable-project-memory@4.1.0 version dist.integrity
 ```
 
 Publishing to npm is a separate maintainer step. GitHub Actions needs no npm credentials.

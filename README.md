@@ -45,7 +45,18 @@ When a finding will help with future tasks, the agent can add a page beside `CON
 | `decisions.md` | A choice and its rationale | Preserve empty rows because downstream reports use the original row numbers. |
 | `lessons.md` | A symptom and a useful check | If row counts differ, check whether the parser skips blank lines. |
 | `preferences.md` | An explicit user instruction | “Always include before-and-after row counts in parser reviews.” |
-| `references.md` | Where to find reusable evidence | The path to fixture A and the command that checks its 10 rows. |
+| `references.md` | Where to find reusable evidence | The parser specification that defines an empty row. |
+
+### Optional indexes
+
+Ask for either index when you have something worth finding again. You can also attach [INDEXES.md](plugin/skills/portable-project-memory/INDEXES.md) directly.
+
+> Index the decisions and lessons we’ve already saved. Catalogue fixture A and the row-count command. Don’t run the command or copy the fixture.
+
+- **Knowledge index** — `project-memory/knowledge/INDEX.md` links to the topic pages above. The pages stay in place.
+- **Tools and fixtures catalogue** — `project-memory/catalogue/INDEX.md` links to `tools.md`, `fixtures.md` or both in that folder. A tool entry records how to run it, prerequisites and side effects. A fixture entry records where to find the input and what result to expect.
+
+On resume, follow **Resources** in `CONTEXT.md` to the relevant index. **Latest** still points to the newest journal entry. Start with just the pages you need. No placeholders are required.
 
 ### Existing indexed projects
 
@@ -56,7 +67,7 @@ Projects created with the [v2/v3 layout](https://github.com/PotLid/portable-proj
 - `catalogue/` lists reusable fixtures and tools.
 - `references/` points to supporting sources.
 
-`memory/README.md` explains how to maintain those indexes. New projects use the two-file layout above and add only the topic pages they need.
+`memory/README.md` explains how to maintain those indexes. New projects start with two files and can add topics and indexes independently.
 
 ## Install once
 

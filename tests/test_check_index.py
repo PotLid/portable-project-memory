@@ -268,12 +268,17 @@ class CheckIndexTests(ProjectTest):
 class CompactTests(ProjectTest):
     record = "journal/2026-12-15_0001_setup.md"
     context = CONTEXT.replace("memory:v2", "memory:v4").replace("## Index", "## Latest")
+    backlink = "[Context](../CONTEXT.md)\n"
 
     def setUp(self):
         super().setUp()
         self.layout = self.root / "project-memory"
         self.write(self.record, ENTRY)
         self.write("CONTEXT.md", self.context + f"[Setup]({self.record})\n")
+
+    def resources(self, *names):
+        links = "".join(f"- [{name}]({name}/INDEX.md)\n" for name in names)
+        self.write("CONTEXT.md", self.context + f"[Setup]({self.record})\n\n## Resources\n" + links)
 
     def test_two_file_default_and_optional_topic(self):
         self.assertIn("pages=2", self.check(True))
@@ -288,6 +293,79 @@ class CompactTests(ProjectTest):
             "<!-- project-memory:end -->\n", encoding="utf-8",
         )
         self.check(True, "--startup", "AGENTS.md")
+
+    def test_knowledge_index_covers_existing_flat_topics(self):
+        index = "knowledge/INDEX.md"
+        self.resources("knowledge")
+        self.write(index, self.backlink)
+        self.check(False)
+        links = self.backlink
+        for topic in ("decisions", "lessons", "preferences", "references"):
+            with self.subTest(topic=topic):
+                self.write(topic + ".md", f"Notes about {topic} for the weather parser.\n")
+                self.check(False)  # Topic saved before the index caught up.
+                links += f"- [{topic}](../{topic}.md)\n"
+                self.write(index, links)
+                self.check(True)
+        self.change(index, links, links + "[Again](../lessons.md)\n", links + "[Missing](../missing.md)\n")
+        self.change(index, self.backlink, "", self.backlink * 2)
+
+    def test_catalogue_with_either_or_both_pages(self):
+        index = "catalogue/INDEX.md"
+        tools, fixtures = "[Tools](tools.md)\n", "[Fixtures](fixtures.md)\n"
+        for page in ("fixtures", "tools"):
+            self.write(f"catalogue/{page}.md", "Sample parser notes.\n")
+            self.assertIn("unindexed", self.check(True))  # Pre-existing v4.0 files stay optional.
+            (self.layout / f"catalogue/{page}.md").unlink()
+        self.write("catalogue/tools.md", "Check the row count.\n")
+        self.resources("catalogue")
+        self.check(False)  # Context points to a missing index.
+        self.write(index, self.backlink + tools)
+        self.check(True)
+        self.write("catalogue/fixtures.md", "Small weather input.\n")
+        self.check(False)
+        self.write(index, self.backlink + tools + fixtures)
+        self.check(True)
+        self.change(index, tools, "", tools * 2)
+        self.change("catalogue/tools.md", "Check the row count.", "# Tools", "[Input](absent.md)")
+        (self.layout / "catalogue/tools.md").unlink()
+        self.check(False)
+        self.write(index, self.backlink + fixtures)
+        self.check(True)
+        (self.layout / "catalogue/fixtures.md").unlink()
+        self.write(index, self.backlink)
+        self.check(False)
+
+    def test_both_indexes_keep_latest_independent(self):
+        self.write("lessons.md", "Count blank rows.\n")
+        self.write("knowledge/INDEX.md", self.backlink + "[Lessons](../lessons.md)\n")
+        self.write("catalogue/fixtures.md", "Input with one blank row.\n")
+        self.write("catalogue/INDEX.md", self.backlink + "[Fixtures](fixtures.md)\n")
+        self.resources("knowledge", "catalogue")
+        self.check(True)
+        for name in ("knowledge", "catalogue"):
+            link = f"- [{name}]({name}/INDEX.md)\n"
+            self.change("CONTEXT.md", link, "", link * 2)
+        self.change("CONTEXT.md", "## Resources", "", "## Other")
+        self.write("journal/2026-12-15_0002_recheck.md", ENTRY.replace("setup-v2", "recheck"))
+        self.check(False)
+
+    def test_unrelated_catalogue_is_preserved(self):
+        self.write("catalogue/tools.md", "Unrelated project file with [its own link](absent.md).")
+        self.assertIn("unindexed", self.check(True))
+        self.write("catalogue/INDEX.md", self.backlink + "[Tools](tools.md)\n")
+        self.resources("catalogue")
+        self.check(False)  # Once indexed, the broken link matters.
+
+    def test_redirected_catalogue_page(self):
+        self.resources("catalogue")
+        self.write("catalogue/INDEX.md", self.backlink + "[Tools](tools.md)\n")
+        self.write("other.md", "Existing tool instructions.\n")
+        try:
+            (self.layout / "catalogue/tools.md").symlink_to("../other.md")
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(str(error))
+        self.check(False)
 
     def test_mixed_layouts(self):
         for p in (self.root, self.layout):

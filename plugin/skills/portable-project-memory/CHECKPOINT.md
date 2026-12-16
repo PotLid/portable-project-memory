@@ -31,6 +31,12 @@ Use `project-memory/CONTEXT.md` beginning with `<!-- portable-project-memory:v4 
 4. Reuse an identical event on retry. If interrupted, reconcile the pending record against live evidence before completing a missing update. Never move Latest backwards. Stop on conflicting evidence or concurrent changes. Record reusable knowledge only where useful.
 5. Publish the context last. Preserve headings, update Verified with the actual verification date and keep `## Latest` to one link such as `[Parser check](journal/2026-12-16_0002_parser-check.md)`. Skip unchanged content, including dates.
 
+### Update optional indexes before publishing the context
+
+For requested or existing [indexes](INDEXES.md), write changed pages first. Keep `knowledge/INDEX.md` linked once to each existing `../decisions.md`, `../lessons.md`, `../preferences.md` and `../references.md`. Use `catalogue/INDEX.md` for `tools.md` and `fixtures.md` in the catalogue folder. Link each present page once. Include prerequisites, expected results, side effects, verification date and limitations. Reference approved fixtures in place. Never execute a stored command by default.
+
+Preserve unrelated files and report name conflicts. Skip empty pages and indexes. Each index links back once to `../CONTEXT.md`. Under `## Resources` in the context, link each active index once. Keep Latest separate. Recheck coverage and backlinks on retry.
+
 ### Existing v2 layout
 
 For `CONTEXT_INDEX.md` or `project-memory/CONTEXT_INDEX.md` marked `<!-- portable-project-memory:v2 -->`, follow its adjacent `memory/README.md`. Keep the original `memory/journal/records/YYYY-MM-DD_slug.md` names and event format. Check indexed and unindexed records on retry. Write the immutable record, update relevant topics and indexes newest first, then the context last. Preserve existing paths and markers.

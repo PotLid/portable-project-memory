@@ -80,3 +80,21 @@ class PackageTests(unittest.TestCase):
                                   "--startup", "AGENTS.md"], cwd=root, capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn("pages=2 | events=1 | startup_blocks=1", run.stdout)
+
+            guide = (SKILL / "INDEXES.md").read_text(encoding="utf-8")
+            knowledge, catalogue, resources = re.findall(r"```markdown\n(.*?)```", guide, re.S)
+            for name, contents in {
+                "knowledge/INDEX.md": knowledge,
+                "catalogue/INDEX.md": catalogue,
+                "decisions.md": "Keep empty rows to preserve source row numbers.",
+                "lessons.md": "Check whether the reader skips blank lines.",
+                "catalogue/tools.md": "Row counter. Reads a CSV and prints its row count.",
+                "catalogue/fixtures.md": "Synthetic blank.csv contains ten rows.",
+                "CONTEXT.md": context + "\n" + resources,
+            }.items():
+                page = memory / name
+                page.parent.mkdir(exist_ok=True)
+                page.write_text(contents, encoding="utf-8")
+            indexed = subprocess.run(run.args, cwd=root, capture_output=True, text=True)
+            self.assertEqual(indexed.returncode, 0, indexed.stderr)
+            self.assertIn("pages=8 | events=1 | startup_blocks=1", indexed.stdout)

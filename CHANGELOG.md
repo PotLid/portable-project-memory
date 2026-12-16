@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.0 (2026-12-16)
+
+- Ask for quick orientation, a standard verified resume, or a deep review of decisions and corrections. Standard remains the default.
+- Add optional scope, source, verification date and lifecycle status to knowledge, tools and fixtures. The read-only checker flags duplicate IDs, unresolved replacements and cycles.
+- [Try the examples](https://github.com/PotLid/portable-project-memory/blob/v4.3.0/examples/README.md). Existing notes need no migration. New projects still start with two Markdown files.
+- [Installation and checksums](https://github.com/PotLid/portable-project-memory/blob/v4.3.0/docs/INSTALL.md) · [npm](https://www.npmjs.com/package/portable-project-memory)
+
 ## 4.2.0 (2026-12-16)
 
 - Keep a separate next step and evidence link per task without duplicating the tracker or moving the project’s Latest pointer.

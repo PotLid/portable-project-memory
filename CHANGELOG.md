@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.1.1 (2026-12-16)
+
+- Recognize indexes by project links, allow contextual links outside Resources and flag misplaced v4 topic pages.
+- Ignore fenced event examples, warn about placeholder words in prose and report both paths in journal collisions.
+- Cache directory listings per validation run. Document recovery of interrupted writes and a UTC default for new stores.
+- Automate version bumps and changelog drafts. Check the standalone skill, plugin ZIP and npm tarball against the same source and publish with provenance.
+
 ## 4.1.0 (2026-12-16)
 
 ### Index project knowledge, tools and fixtures

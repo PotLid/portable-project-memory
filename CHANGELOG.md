@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.0 (2026-12-16)
+
+- Keep a separate next step and evidence link per task without duplicating the tracker or moving the project’s Latest pointer.
+- Check task IDs, missing or stale records and incomplete task pages. Single-task projects can still start with two files.
+- List the approved inputs, tools, uncommitted work and verification gaps for the receiving machine. [Try the examples](https://github.com/PotLid/portable-project-memory/blob/v4.2.0/examples/README.md).
+
 ## 4.1.1 (2026-12-16)
 
 - Recognize indexes by project links, allow contextual links outside Resources and flag misplaced v4 topic pages.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.4.0 (2026-12-16)
+
+- Use [ROLES.md](https://github.com/PotLid/portable-project-memory/blob/v4.4.0/plugin/skills/portable-project-memory/ROLES.md) to coordinate an orchestrator, workers, an advisor and an independent reviewer. The host controls delegation and model selection.
+- Copy the assignment and reply templates to share only the evidence each role needs. Keep pending work in the existing task handoff and use a single authorized writer.
+- [Try the read-only walkthrough](https://github.com/PotLid/portable-project-memory/blob/v4.4.0/examples/README.md#try-a-read-only-team-handoff). Solo workflows keep the same two-file setup. No migration, extra dependencies or role configuration required.
+
 ## 4.3.0 (2026-12-16)
 
 - Ask for quick orientation, a standard verified resume, or a deep review of decisions and corrections. Standard remains the default.

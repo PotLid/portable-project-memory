@@ -20,6 +20,16 @@ For example, the first agent reports that a parser kept all 10 rows in fixture A
 
 This works without installation. You choose what to transfer. The kit never syncs project data.
 
+## Choose a recovery depth
+
+Ask for a mode in plain language. The [resume prompt](plugin/skills/portable-project-memory/RESUME.md) works without a shell.
+
+| Mode | Example request | What the agent reads |
+| --- | --- | --- |
+| Quick | “Quick summary of where we left off.” | The current handoff only, with claims labeled unverified. |
+| Standard (default) | “Resume PARSER-17 and verify the next step.” | Context, the assigned task, relevant indexes and one or two records checked against your project. |
+| Deep | “Why did the empty-row decision change?” | Standard recovery plus the sources and corrections needed to explain the change. |
+
 ## Keep ongoing notes
 
 Attach [SETUP.md](plugin/skills/portable-project-memory/SETUP.md) or use the installed skill.
@@ -55,6 +65,8 @@ When a finding will help with future tasks, the agent can add a page beside `CON
 | `lessons.md` | A symptom and a useful check | If row counts differ, check whether the parser skips blank lines. |
 | `preferences.md` | An explicit user instruction | “Always include before-and-after row counts in parser reviews.” |
 | `references.md` | Where to find reusable evidence | The parser specification that defines an empty row. |
+
+For advice that changes, add [optional lifecycle metadata](plugin/skills/portable-project-memory/INDEXES.md#keep-reusable-knowledge-current). Record the scope, evidence, verification date and status. An **active** entry is a candidate for reuse. A **superseded** entry points to its successor. A **deprecated** entry stays available as history. Existing notes need no changes. [Follow an example decision from its original rule to its replacement](examples/mature/project-memory/decisions.md).
 
 ### Optional indexes
 

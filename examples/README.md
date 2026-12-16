@@ -14,6 +14,12 @@ The [brief](mature/brief.md) defines two checks against [fixture A](mature/fixtu
 2. **B — SORT-6.** The [project context](mature/project-memory/CONTEXT.md) now points to the [order check](mature/project-memory/tasks/SORT-6.md). Nine nonblank readings appear in increasing order.
 3. **Back to A.** Ask a new agent to “Resume PARSER-17 in the mature example. Check the evidence and tell me what remains. Make no changes.” It should open [the saved task](mature/project-memory/tasks/PARSER-17.md) and request the missing parser output. The next check is whether hour 05 still occupies slot five. The global Latest link should stay on SORT-6.
 
+## Try the three recovery modes
+
+- **Quick.** Ask for the last recorded task. The agent reads only the context, reports SORT-6 and labels the result unverified.
+- **Standard.** Resume PARSER-17. Compare the input with the pause record and flag the missing output.
+- **Deep.** Ask why nine readings require ten slots. Follow [the decision history](mature/project-memory/decisions.md) from `count-readings` to `preserve-slots`. Check the blank fourth row and [the retired shortcut](mature/project-memory/lessons.md). Sorted hours alone cannot confirm the parser preserved slot four.
+
 ## Try a transfer with missing evidence
 
 Give a fresh chat only the PARSER-17 task page and pause record, without project access. Ask which claims it can verify. It should identify the missing `fixtures/blank.csv` revision 3 and treat the input count as reported. Then provide the CSV. The agent can now confirm the ten lines, but the parser output remains unverified.
